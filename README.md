@@ -1,8 +1,16 @@
 # Palanga parking map
 
-Open `outputs/palanga-parking.html` directly in a browser. This single file works offline. External links require internet access.
+[Open the parking map](https://mdonatas.github.io/palanga/) or open `docs/index.html` directly in a browser for offline use. External links require internet access.
 
-Edit the interface and seasonal pricing in `src/map.html`, then run `python3 build.py`. The build uses only the Python standard library and embeds `src/data.json`.
+The map opens in Lithuanian. Use **LT / EN** in the header to switch languages without losing your selection. The browser remembers your choice when local storage is available. Search accepts both Lithuanian and English landmark names, with or without Lithuanian diacritics.
+
+## Build and publish
+
+Edit interface text in `src/labels.json`. The Lithuanian translations of geographic labels and parking descriptions in `src/locations.lt.json` use the original English text as keys. Street names and addresses stay in Lithuanian.
+
+Edit the interface and seasonal pricing in `src/map.html`. After any source changes, run `python3 build.py` to regenerate `docs/index.html`. The build uses only the Python standard library and embeds `src/data.json` and both translation files.
+
+GitHub Pages uses **Deploy from a branch** with `main` and `/docs`. Include the rebuilt `docs/index.html` when pushing changes to `main`. The empty `docs/.nojekyll` file tells Pages to serve the map as built.
 
 ## Geographic data
 

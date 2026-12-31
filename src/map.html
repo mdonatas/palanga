@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="lt"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Palanga · Parking map</title>
+<title data-msg="title">Palanga · Stovėjimo vietos</title>
 <style>
 *{box-sizing:border-box} :root{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142e42;background:#fff;--muted:#566c7b;--rule:#e1e9ed;--navy:#12364b;--blue:#126891;--shadow:0 2px 6px #16344815,0 6px 21px #16344812}
 body,h1,h2,p{margin:0}body{display:grid;grid-template-columns:clamp(335px,27vw,400px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
 button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;background:none;padding:0;display:flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#edf4f7}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #2699da;outline-offset:-3px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}a{color:var(--blue)}[hidden]{display:none!important}
-header{padding:24px 23px 20px;display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--rule)}
-.logo{width:46px;height:50px;border-radius:13px;color:white;background:var(--navy);display:grid;place-items:center;position:relative;overflow:hidden}.logo b{font-size:30px;line-height:32px;position:absolute;top:2px}.logo svg{width:48px;height:20px;color:#7fe1dd;position:absolute;bottom:0}
-h1{font-size:26px;letter-spacing:-.9px;line-height:1.15}header p{font-size:14px;color:var(--muted);margin-top:2px}
-.icon{width:40px;height:40px;border-radius:10px;flex:none}header .icon{margin-left:auto;color:#496779}
+header{padding:24px 23px 20px;display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--rule)}
+.logo{flex:none;width:46px;height:50px;border-radius:13px;color:white;background:var(--navy);display:grid;place-items:center;position:relative;overflow:hidden}.logo b{font-size:30px;line-height:32px;position:absolute;top:2px}.logo svg{width:48px;height:20px;color:#7fe1dd;position:absolute;bottom:0}
+h1{font-size:26px;letter-spacing:-.9px;line-height:1.15}header p{white-space:nowrap;font-size:14px;color:var(--muted);margin-top:2px}
+.icon{width:40px;height:40px;border-radius:10px;flex:none}header .icon{color:#496779}
 aside{display:flex;flex-direction:column;overflow:auto;padding:21px 23px 16px;scrollbar-width:thin}
 #map{grid-row:1/3;grid-column:2;position:relative;isolation:isolate;overflow:hidden;background:#eaece6;border-left:1px solid #cedade}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
@@ -41,7 +41,7 @@ aside{padding:12px 16px 24px;box-shadow:0 -3px 15px #15344a14;z-index:1}.tabs bu
 .search{left:10px;top:10px;width:min(325px,100% - 74px)}.field input{height:43px;font-size:16px}.field{gap:7px;padding:0 10px}#results{max-height:calc(50dvh - 106px)}
 #tools{top:10px;right:10px;gap:7px}#areas{left:10px;max-width:calc(100% - 20px);transform:none;bottom:28px}#areas button{font-size:12px;padding:5px 10px;min-height:35px}#pop{bottom:24px;padding:11px 14px}#pop:not([hidden]) ~ #areas{display:none}#pop h2{font-size:16px}#pop .cost,#pop .note{margin-top:4px}#pop p{font-size:12px}#scale{bottom:5px}#tools .icon{height:42px}
 }
-@media(max-height:550px) and (max-width:760px){header{display:none}body{grid-template-rows:0 minmax(0,1fr) 32dvh}#areas{max-width:calc(100% - 80px)}#tools{gap:3px}#tools .icon{height:35px}}
+@media(max-height:550px) and (max-width:760px){#areas{max-width:calc(100% - 80px)}#tools{gap:3px}#tools .icon{height:35px}}
 
 @media(min-width:761px){
 #list.winter{max-height:none}
@@ -83,6 +83,7 @@ aside{padding:13px 20px 9px}
  #list:not(.winter){max-height:clamp(205px,calc(100dvh - 684px),660px);flex:1 0 205px}
  aside:has(#pale:not([hidden])) #list:not(.winter){max-height:clamp(215px,calc(100dvh - 609px),710px)}
  aside{padding:14px 19px 9px}header{padding:14px 19px}
+ .logo{margin-right:8px}
  .tabs button{padding:7px 2px}
 }
 @media(max-width:760px){
@@ -91,54 +92,110 @@ aside{padding:13px 20px 9px}
  #key{padding-bottom:7px;gap:6px}#explain{font-size:12px;margin-bottom:8px}.rate{padding:5px 0}
  #pop{max-height:calc(100% - 84px);overflow:auto}#pop a{margin-top:3px}
 }
-@media(max-height:660px) and (max-width:760px){#areas{display:flex;width:auto;right:8px;max-width:calc(100% - 20px);overflow:auto}#areas button{padding-inline:8px}}
+@media(max-height:530px) and (max-width:760px){#areas{display:flex;width:auto;right:8px;max-width:calc(100% - 20px);overflow:auto}#areas button{padding-inline:8px}}
+#languages{display:flex;flex:none;gap:2px;padding:3px;margin-left:auto;border-radius:10px;background:#eff3f5}
+#languages button{font-size:12px;font-weight:650;border-radius:7px;width:34px;height:30px;color:#476173}
+#languages button[aria-pressed=true]{color:white;background:var(--navy)}
+#pop .eyebrow{padding-right:22px}
+#pop{overflow:auto;max-height:calc(100% - 178px)}
+#areas button{flex-shrink:0}
+#areas button[data-area="5"]{white-space:nowrap}
+#areas button{min-width:0}
+@media(max-width:350px) and (min-height:531px){
+ #areas button{font-size:11px;padding-inline:1px}
+}
+@media(min-width:761px) and (max-width:880px){
+ #areas{display:grid;grid-template-columns:repeat(3,1fr);width:calc(100% - 30px)}
+ #areas button{min-height:29px}
+ #pop:not([hidden]) ~ #areas{display:none}
+ #pop{bottom:32px}
+}
+@media(max-width:760px){
+ #pop{max-height:calc(100% - 84px)}
+ #languages button{height:34px;width:35px}
+}
+@media(max-height:550px) and (max-width:760px){
+ header{display:flex;padding-block:2px}
+ body{grid-template-rows:auto minmax(0,1fr) 32dvh}
+ #areas{max-width:calc(100% - 70px)}
+}
+@media(min-width:761px) and (max-width:890px){
+ #areas button{padding-inline:5px;font-size:12px}
+ #areas{max-width:calc(100% - 12px)}
+}
 </style></head>
 <body>
-<header><div class="logo" aria-hidden="true"><b>P</b><svg viewBox="0 0 46 18"><path d="M-1 6q6-5 12 0t12 0t12 0t12 0M-1 12q6-5 12 0t12 0t12 0t12 0"/></svg></div><div><h1>Palanga</h1><p>Parking finder</p></div><button class="icon" aria-label="Parking rules and sources" id="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button></header>
-<main id="map" aria-label="Interactive parking map">
-<canvas tabindex="0" aria-label="Map of Palanga. Use arrow keys to pan and + or − to zoom. Select a location from the list for rates."></canvas>
-<div class="search float"><div class="field"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="text" aria-label="Search streets and addresses" autocomplete="off" placeholder="Find parking near an address"><button id="clear" hidden aria-label="Clear search">✕</button></div><div id="results" hidden></div></div>
-<div id="tools"><div class="float pair"><button class="icon" id="plus" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button class="icon" id="minus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><button class="float icon" id="fit" aria-label="Reset to Palanga centre" title="Reset to Palanga centre"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-<div id="pop" class="float" hidden><button class="icon" id="close" aria-label="Close details">✕</button><div id="details" aria-live="polite"></div></div>
-<nav id="areas" class="float" aria-label="Jump to area"></nav>
-<div id="scale"></div><div class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL</div>
+<header><div class="logo" aria-hidden="true"><b>P</b><svg viewBox="0 0 46 18"><path d="M-1 6q6-5 12 0t12 0t12 0t12 0M-1 12q6-5 12 0t12 0t12 0t12 0"/></svg></div><div><h1>Palanga</h1><p><span data-msg="finder"></span></p></div><div id="languages" role="group" data-aria="language">
+<button type="button" lang="lt" data-lang="lt" aria-label="Lietuvių" aria-pressed="true">LT</button>
+<button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+</div><button class="icon" data-aria="info" id="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button></header>
+<main id="map" data-aria="map">
+<canvas tabindex="0" data-aria="mapHelp"></canvas>
+<div class="search float"><div class="field"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="text" data-aria="search" autocomplete="off"><button id="clear" hidden data-aria="clear">✕</button></div><div id="results" hidden></div></div>
+<div id="tools"><div class="float pair"><button class="icon" id="plus" data-aria="zoomIn"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button class="icon" id="minus" data-aria="zoomOut"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><button class="float icon" id="fit" data-aria="reset"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div id="pop" class="float" hidden><button class="icon" id="close" data-aria="close">✕</button><div id="details" aria-live="polite"></div></div>
+<nav id="areas" class="float" data-aria="areas"></nav>
+<div id="scale"></div><div class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><span data-msg="credits"></span></a> · ODbL</div>
 </main>
-<aside aria-label="Parking prices and locations">
-<div class="tabs"><button id="winter">Off-season<small>16 Sep – 14 May</small></button><button id="summer">Summer<small>15 May – 15 Sep</small></button></div>
-<div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b id="hours"></b><span>Palanga time</span></div>
+<aside data-aria="sidebar">
+<div class="tabs"><button id="winter"><span data-msg="winter"></span><small><span data-msg="winterDates"></span></small></button><button id="summer"><span data-msg="summer"></span><small><span data-msg="summerDates"></span></small></button></div>
+<div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b id="hours"></b><span><span data-msg="localTime"></span></span></div>
 <div id="rates" aria-live="polite"></div>
 <p id="explain"></p>
 <div id="key">
-<div class="keypart" id="pale"><i></i>Summer only · no off-season fee</div>
-<div class="keypart"><b style="background:#2166ae">P</b>No zone fee</div><div class="keypart"><b style="background:#894a25">€</b>Separate rates</div>
-<div class="keypart"><b>1h</b>First hour free</div><div class="keypart"><b>2h</b>Time limit</div></div>
-<div class="group"><div class="eyebrow" id="count"></div><select id="filter" aria-label="Filter parking options"><option value="all">All parking</option><option value="no">No zone fee</option><option value="seasonal">Summer only</option><option value="paid">Paid zones</option><option value="short">Short stays</option><option value="lot">Separate rates</option><option value="0">Green</option><option value="1">Red</option><option value="2">Yellow</option></select></div>
+<div class="keypart" id="pale"><i></i><span data-msg="pale"></span></div>
+<div class="keypart"><b style="background:#2166ae">P</b><span data-msg="noFee"></span></div><div class="keypart"><b style="background:#894a25">€</b><span data-msg="otherRates"></span></div>
+<div class="keypart"><b>1h</b><span data-msg="first"></span></div><div class="keypart"><b>2h</b><span data-msg="limit"></span></div></div>
+<div class="group"><div class="eyebrow" id="count"></div><select id="filter" data-aria="filter"><option value="all" data-msg="filter_all"></option><option value="no" data-msg="filter_no"></option><option value="seasonal" data-msg="filter_seasonal"></option><option value="paid" data-msg="filter_paid"></option><option value="short" data-msg="filter_short"></option><option value="lot" data-msg="filter_lot"></option><option value="0" data-msg="filter_0"></option><option value="1" data-msg="filter_1"></option><option value="2" data-msg="filter_2"></option></select></div>
 <div id="distance"></div><div id="list"></div>
-<div id="bottom"><div class="ev"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg><div><b>Visiting with an EV?</b>Visitors pay standard rates. Individuals need a year of continuous declared residence in Palanga for an EV permit.</div></div>
-<div class="footer"><button id="rules">Rules &amp; sources <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><span>29 Dec 2026</span></div></div>
+<div id="bottom"><div class="ev"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg><div><b><span data-msg="evHeading"></span></b><span data-msg="ev"></span></div></div>
+<div class="footer"><button id="rules"><span data-msg="rules"></span> <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><span><span data-msg="date"></span></span></div></div>
 </aside>
-<dialog id="guide"><button class="icon" aria-label="Close rules" onclick="this.parentNode.close()">✕</button>
-<h2>Parking in Palanga</h2>
-<h3>Read the sign at your space</h3><p>Coloured lines show listed street sections. Pins mark lots and special bays. Positions, endpoints and street sides are approximate. Only signed municipal spaces use these rates. An unmarked spot may be private or restricted. This guide shows places to look for parking. It cannot show live vacancies. Pale colours retain the summer zones when the municipal fee is off. Blue P markers are other options outside the municipal fee list. Brown € markers have their own terms. A question mark means public access needs checking.</p>
-<h3>North on Vytauto g.</h3><p>Use marked bays on the west side from Jūratės g. to Druskininkų g. The Red fee applies in summer only. Between Jūratės and Gintaro, and in the separate lot by no. 87, summer working days are charged only 07:00–08:00 and 18:00–24:00. On rest days and public holidays the full 07:00–24:00 schedule applies. The lot by no. 87 has different hours from the street beside it.</p>
-<h3>Find nearby options</h3><p>Tap a blank point or search for an address to sort parking by straight-line distance to the nearest part of each marked section. Actual walks can be longer. Map links open online at an approximate location. Confirm access and signs, especially at shopping centres and during events.</p>
-<h3>Municipal zones · pay on arrival</h3><p>Use a meter, SMS to 1332, uniPark, Flowbird, carOne or ParkMan. Service fees may apply. Check the zone on the sign. Outside the hours shown, the municipal zone fee does not apply.</p>
-<h3>First hour free</h3><p>Display your arrival time visibly behind the windscreen. Use only signed bays at Vytauto g. 33 year-round. Summer also includes the pharmacy at Plytų g. 9, the Jūratės and Vytauto junction lot and the Kretingos g. 1–7 lot. For Kretingos, the city lists Green in the zone description and mentions Red in the exemption. Confirm the rate on the sign after one hour.</p>
-<h3>Two-hour maximum</h3><p>Check posted hours and display arrival time on J. Janonio g. between Senojo Turgaus and Kretingos, and at the Jūratės and Vytauto lot in the off-season.</p>
-<h3>EV permits</h3><p>A private driver applying for the €15 annual permit must have declared residence in Palanga continuously for at least one year and drive a fully electric car. A separate rule covers legal entities registered in Palanga. Visiting in an EV alone gives no discount.</p>
-<h3>Sources · checked 29 December 2026</h3><ul>
-<li><a href="https://www.e-tar.lt/rs/legalact/b54a3993447c11f180c9c618618421ed/">Council decision T2-124</a> · 30 April 2026, tariffs, exemptions and street lists</li>
-<li><a href="https://www.palanga.lt/naujienos/nuo-rugsejo-16-d.-keiciasi-automobiliu-stovejimo-tvarka-palangoje/15062">City off-season notice through 14 May 2027</a></li>
-<li><a href="https://www.palanga.lt/naujienos/nuo-geguzes-15-d.-keiciasi-rinkliava-uz-automobiliu-statyma/14535">City summer rates</a> · <a href="https://palangosvtrt.lt/">EV and payment guidance</a></li>
-<li><a href="https://palangosvtrt.lt/2026/11/30/aktuali-informacija-vairuotojams/">Parking authority time limits</a> · <a href="https://gis.palanga.lt/portal/apps/instant/basic/index.html?appid=39d2847b2da34c66a4fe52beafb37264">Official map</a></li>
-<li><a href="https://www.lrt.lt/naujienos/eismas/7/2985220/palangoje-masinu-stovejimas-nepigus-bet-galima-sutaupyti-kurios-aiksteles-nemokamos">LRT, July 2026</a> · free parking reports for the arena, Malūno, Ganyklų and Sodų. Individual bays located using OpenStreetMap. <a href="https://www.palangosgintaras.lt/naujienos/nuo-2026-m-geguzes-15-d-palangoje-pradedamas-taikyti-mokamas-automobiliu-parkavimas/">Sports centre parking</a></li>
-<li><a href="https://palangosvtrt.lt/paslaugos/">Ronžės g. 5A</a> · <a href="https://driveo.lt/lt/blog/kelione-i-palanga-ir-parkavimas-palangoje">reported rates</a> · <a href="https://unipark.lt/en/city-parking/palanga-and-sventoji/up306-pc-lidl-klaipedos-pl-59/">Lidl UP306</a> · <a href="https://www.parkavimasmieste.lt/parkavimas-mieste/223?lid=61">Maxima K42</a></li></ul>
-<p>Independent offline guide. The street list was matched to roads and addresses from © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (29 Dec 2026). Embedded geographic data available under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Search covers only the included map area. Check for changes before future visits.</p></dialog>
+<dialog id="guide"><button class="icon" data-aria="closeGuide" onclick="this.parentNode.close()">✕</button>
+<h2 data-msg="guide"></h2>
+<h3 data-msg="signsHeading"></h3><p data-msg="signsBody"></p>
+<h3 data-msg="northHeading"></h3><p data-msg="northBody"></p>
+<h3 data-msg="nearHeading"></h3><p data-msg="nearBody"></p>
+<h3 data-msg="paymentHeading"></h3><p data-msg="paymentBody"></p>
+<h3 data-msg="hourHeading"></h3><p data-msg="hourBody"></p>
+<h3 data-msg="twoHoursHeading"></h3><p data-msg="twoHoursBody"></p>
+<h3 data-msg="permitHeading"></h3><p data-msg="permitBody"></p>
+<h3><span data-msg="sources"></span></h3><ul>
+<li><a href="https://www.e-tar.lt/rs/legalact/b54a3993447c11f180c9c618618421ed/"><span data-msg="decision"></span></a> · <span data-msg="decisionNote"></span></li>
+<li><a href="https://www.palanga.lt/naujienos/nuo-rugsejo-16-d.-keiciasi-automobiliu-stovejimo-tvarka-palangoje/15062"><span data-msg="offNotice"></span></a></li>
+<li><a href="https://www.palanga.lt/naujienos/nuo-geguzes-15-d.-keiciasi-rinkliava-uz-automobiliu-statyma/14535"><span data-msg="summerRates"></span></a> · <a href="https://palangosvtrt.lt/"><span data-msg="evInfo"></span></a></li>
+<li><a href="https://palangosvtrt.lt/2026/11/30/aktuali-informacija-vairuotojams/"><span data-msg="limits"></span></a> · <a href="https://gis.palanga.lt/portal/apps/instant/basic/index.html?appid=39d2847b2da34c66a4fe52beafb37264"><span data-msg="official"></span></a></li>
+<li><a href="https://www.lrt.lt/naujienos/eismas/7/2985220/palangoje-masinu-stovejimas-nepigus-bet-galima-sutaupyti-kurios-aiksteles-nemokamos"><span data-msg="lrt"></span></a> · <span data-msg="lrtText"></span> <a href="https://www.palangosgintaras.lt/naujienos/nuo-2026-m-geguzes-15-d-palangoje-pradedamas-taikyti-mokamas-automobiliu-parkavimas/"><span data-msg="arenaSource"></span></a></li>
+<li><a href="https://palangosvtrt.lt/paslaugos/">Ronžės g. 5A</a> · <a href="https://driveo.lt/lt/blog/kelione-i-palanga-ir-parkavimas-palangoje"><span data-msg="lotRates"></span></a> · <a href="https://unipark.lt/en/city-parking/palanga-and-sventoji/up306-pc-lidl-klaipedos-pl-59/">Lidl UP306</a> · <a href="https://www.parkavimasmieste.lt/parkavimas-mieste/223?lid=61">Maxima K42</a></li></ul>
+<p><span data-msg="sourceIntro"></span> <a href="https://www.openstreetmap.org/copyright"><span data-msg="credits"></span></a> <span data-msg="licence"></span> <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <span data-msg="coverage"></span></p></dialog>
 <script>
 'use strict';
 const data=__DATA__;
+const labels=__LABELS__;
+const locationsLT=__LOCATIONS_LT__;
+let lang='lt';
+try {
+ if(localStorage.getItem('palanga.language')==='en')lang='en';
+} catch { /* Local files can have storage disabled. */ }
+function t(key,values={}){
+ return labels[key][lang].replace(/\{(\w+)\}/g,(_,name)=>values[name]);
+}
+// Official street names and addresses stay the same in both languages.
+function locationText(text){
+ if(lang==='en')return text;
+ return (locationsLT[text]??text)
+  .replace(/\b([A-Z])\. /g,'$1. ')
+  .replace(/ (g|al|pl|tak)\./g,' $1.');
+}
+const zoneName=i=>t('filter_'+i);
+function decimal(value,digits){
+ const fixed=value.toFixed(digits);
+ return lang==='lt'?fixed.replace('.',','):fixed;
+}
+const money=n=>lang==='lt'?decimal(n,2)+' €':'€'+decimal(n,2);
+
 const $=s=>document.getElementById(s), cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),F=data.features;
-const colors=['#00835e','#d94250','#edaa0b','#694b98','#2166ae','#894a25'],zones=['Green','Red','Yellow','Time limit'],prices=[2.2,1.6,.8],money=n=>'€'+n.toFixed(2);
+const colors=['#00835e','#d94250','#edaa0b','#694b98','#2166ae','#894a25'],prices=[2.2,1.6,.8];
 const clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),button=(s,fn)=>{const b=document.createElement('button');b.textContent=s;b.onclick=fn;return b};
 const stamp=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vilnius'}).format(new Date()).slice(-5);
 let summer=stamp>='05-15'&&stamp<='09-15', W,H,dpr,cx,cy,s,area=0,selection=null,pin=null,focusStreet=null,marks=[],queued=false;
@@ -147,7 +204,7 @@ const pale=['#89c9b1','#efa1a9','#f4d178'];
 let anchor=null,anchorName='',mode='all';
 const geom=f=>!summer&&f.w.length?f.w:f.g,limit=f=>f.tag==='limit'||(!summer&&f.tag==='dual'),
  free=f=>f.tag==='free'&&(summer||f.w.length>0)||summer&&['check','dual'].includes(f.tag),
- desc=f=>!summer&&f.h?f.h:f.d,
+ desc=f=>locationText(!summer&&f.h?f.h:f.d),
  listed=f=>summer?f.tag!=='winter':true,
  off=f=>!summer&&((f.z<3&&!f.w.length)||f.tag==='winter'),
  zone=f=>limit(f)?3:f.tag==='winter'?0:f.z,
@@ -166,27 +223,29 @@ function active(f){
  }
 }
 function titleFor(f){
- if(limit(f))return 'Time limit';
- if(off(f))return 'Summer '+zones[zone(f)]+' · fee off';
- if(f.z===4)return f.tag==='checkbay'?'Access unconfirmed':'Outside zone fees';
- if(f.z===5)return 'Separate tariff';
- return zones[f.z]+' zone'+(f.tag==='special'?' · special hours':'')
+ if(limit(f))return t('limit');
+ if(off(f))return t('summerZone',{zone:zoneName(zone(f))});
+ if(f.z===4)return t(f.tag==='checkbay'?'access':'outside');
+ if(f.z===5)return t('separate');
+ return t(f.tag==='special'?'specialTitle':'zoneTitle',{zone:zoneName(f.z)});
 }
 function costFor(f){
- if(limit(f))return '2 hours maximum · no zone fee';
- if(off(f))return 'No off-season zone fee';
- if(f.z>=4)return f.price||'No municipal zone fee';
- if(free(f))return 'First hour free';
- return labelPrice(f)+' / hour'+(f.tag==='special'?' · special hours':'')
+ if(limit(f))return t('maxTwo');
+ if(off(f))return t('offSeason');
+ if(f.z>=4)return f.price?locationText(f.price):t('noMunicipal');
+ if(free(f))return t('firstHour');
+ return t(f.tag==='special'?'specialRate':'rate',{price:labelPrice(f)});
 }
 function noteFor(f){
- if(limit(f))return 'Display arrival time and check signs for the hours of the limit.';
- if(off(f)&&f.tag==='special')return 'Summer Red rate €1.60 / hour. On workdays, pay only 07:00–08:00 and 18:00–24:00. Rest days and holidays 07:00–24:00.';
- if(off(f))return (f.tag==='check'?'Summer rate disputed. Check the sign.':'Summer '+zones[zone(f)]+' rate '+money(prices[zone(f)])+' / hour.'+(f.tag==='special'?' Special hours apply.':''))+' Check signs for access and time limits.';
- if(f.z>=4)return f.note;
- if(free(f))return 'Display arrival time behind the windscreen. '+(f.tag==='check'?'The city lists Green and also mentions Red. Check the sign for the next hour.':'Then '+labelPrice(f)+' / hour during paid hours.');
- if(f.tag==='special')return 'Workdays free 08:00–18:00. Pay 07:00–08:00 and 18:00–24:00. Rest days and public holidays 07:00–24:00.';
- return money((summer?prices[f.z]:1)/2)+' / 30 min · '+$('hours').textContent+'. Pay on arrival.'
+ if(limit(f))return t('displayTime');
+ if(off(f)){
+  if(f.tag==='check')return t('disputed');
+  return t(f.tag==='special'?'summerSpecial':'summerRate',{zone:zoneName(zone(f)),price:money(prices[zone(f)])});
+ }
+ if(f.z>=4)return locationText(f.note);
+ if(free(f))return t(f.tag==='check'?'firstDisputed':'afterFirst',{price:labelPrice(f)});
+ if(f.tag==='special')return t('specialHours');
+ return t('arrival',{price:money((summer?prices[f.z]:1)/2),hours:$('hours').textContent});
 }
 const pressed=(b,v)=>b.setAttribute('aria-pressed',String(v));
 const viewX=x=>(x-cx)*s+W/2,viewY=y=>(y-cy)*s+H/2;
@@ -203,12 +262,16 @@ function manual(){area=-1;document.querySelectorAll('#areas button').forEach(b=>
 [0,5,1,2,3,4].forEach(i=>{let b=button(areas[i][0],()=>{clearQuery();setMode('all');changeArea(i)});b.dataset.area=i;$('areas').append(b)});
 function resize(){const r=cv.getBoundingClientRect();if(W===r.width&&H===r.height)return;W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,2.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(area>=0)changeArea(area);else if(selection)focus(geom(selection));repaint()}
 function labelPrice(f){return money(summer?prices[f.z]:1)}
-function season(value){
- summer=value;pressed($('summer'),summer);pressed($('winter'),!summer);
- $('hours').textContent=summer?'Daily 07:00–24:00':'Daily 08:00–20:00';
- $('rates').innerHTML='<div class="rate"><span>Zone</span><span>30 min</span><span>1 hour</span></div>'+(summer?prices:[1]).map((p,i)=>'<div class="rate"><span><i class="swatch" style="--c:'+colors[i]+'"></i>'+zones[i]+'</span><span>'+money(p/2)+'</span><b>'+money(p)+'</b></div>').join('');
- $('explain').textContent=summer?'Special hours on Vytauto g. at * and the lot marked 87. Tap a line or pin for details.':'Five locations charge a zone fee. Tap a line or pin for details. Check signs for time limits.';
+function renderSeason(){
+ pressed($('summer'),summer);pressed($('winter'),!summer);
+ $('hours').textContent=t(summer?'summerHours':'winterHours');
+ $('rates').innerHTML='<div class="rate"><span>'+t('zone')+'</span><span>'+t('halfHour')+'</span><span>'+t('hour')+'</span></div>'+(summer?prices:[1]).map((p,i)=>'<div class="rate"><span><i class="swatch" style="--c:'+colors[i]+'"></i>'+zoneName(i)+'</span><span>'+money(p/2)+'</span><b>'+money(p)+'</b></div>').join('');
+ $('explain').textContent=t(summer?'summerTip':'winterTip');
  $('pale').hidden=summer;$('filter').querySelector('[value="seasonal"]').disabled=summer;
+}
+function season(value){
+ summer=value;
+ renderSeason();
  if(summer&&mode==='seasonal')setMode('all');
  const old=selection;
  if(old&&listed(old)&&active(old))select(old,true);else resetDetails();
@@ -222,12 +285,13 @@ function populate(){
  const p=anchor||(area===0?[358,255]:[cx,cy]),order=[43,30,44,27];
  const rank=f=>area===5&&order.includes(F.indexOf(f))?-100+order.indexOf(F.indexOf(f)):proximity(f,p);
  const items=F.filter(active).sort((a,b)=>rank(a)-rank(b));
- $('count').textContent='Parking · '+items.length;
- $('distance').textContent=anchor?'Straight-line distance from '+anchorName:area===0?'From the church · tap a blank point to change':area===5?'West-side bays and nearby lots first':'Tap a point to find nearby parking';
+ $('count').textContent=t('count',{count:items.length});
+ const origin=focusStreet?t('midpoint',{name:anchorName}):anchorName?locationText(anchorName):t('pin');
+ $('distance').textContent=anchor?t('distance',{name:origin}):t(area===0?'church':area===5?'west':'nearby');
  const l=$('list');l.replaceChildren();items.forEach(f=>{
  const i=F.indexOf(f),b=button('',()=>select(f,true));b.className='row';b.dataset.id=i;pressed(b,selection===f);
- const d=proximity(f,p),meter=d>=1000?(d/1000).toFixed(1)+' km':Math.round(d/10)*10+' m';
- b.innerHTML='<span class="disk" style="background:'+ (free(f)?'#153c53':tone(f))+';color:'+(off(f)||zone(f)===2?'#172f45':'white')+'">'+tagtext(f)+'</span><span class="detail"><b>'+f.n+'</b><small>'+desc(f)+'</small><span class="fee">'+costFor(f)+'</span></span>'+(anchor||area===0?'<span class="away">'+meter+'</span>':'')+'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';l.append(b)});l.scrollTop=0;
+ const d=proximity(f,p),meter=d>=1000?decimal(d/1000,1)+' km':Math.round(d/10)*10+' m';
+ b.innerHTML='<span class="disk" style="background:'+ (free(f)?'#153c53':tone(f))+';color:'+(off(f)||zone(f)===2?'#172f45':'white')+'">'+tagtext(f)+'</span><span class="detail"><b>'+locationText(f.n)+'</b><small>'+desc(f)+'</small><span class="fee">'+costFor(f)+'</span></span>'+(anchor||area===0?'<span class="away">'+meter+'</span>':'')+'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';l.append(b)});l.scrollTop=0;
 }
 function nearby(p,n,move=true){
  anchor=p;anchorName=n;resetDetails();manual();if(move){cx=p[0];cy=p[1];s=Math.min(W/950,H/1080)}
@@ -241,10 +305,13 @@ function focus(g){
  s=clamp(Math.min((W-80)/Math.max(floor,c-a+95),Math.max(85,low-high)/Math.max(240,d-b+56)),.05,2.2);
  cx=(a+c)/2;cy=(b+d)/2+(H/2-center)/s;repaint()
 }
+function renderDetails(f){
+ const [x,y]=along(geom(f),length(geom(f))*.5),lat=(55.92-y/111340).toFixed(6),lon=(21.06+x/62450).toFixed(6);
+ $('details').innerHTML='<div class="eyebrow"><i class="swatch" style="--c:'+tone(f)+'"></i>'+titleFor(f)+'</div><h2>'+locationText(f.n)+'</h2><p>'+desc(f)+'</p><div class="cost">'+costFor(f)+'</div><p class="note">'+noteFor(f)+'</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+lat+'%2C'+lon+'">' + t('maps') + '</a>';
+}
 function select(f,move=false){
  resetDetails();selection=f;
- const [x,y]=along(geom(f),length(geom(f))*.5),lat=(55.92-y/111340).toFixed(6),lon=(21.06+x/62450).toFixed(6);
- $('details').innerHTML='<div class="eyebrow"><i class="swatch" style="--c:'+tone(f)+'"></i>'+titleFor(f)+'</div><h2>'+f.n+'</h2><p>'+desc(f)+'</p><div class="cost">'+costFor(f)+'</div><p class="note">'+noteFor(f)+'</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+lat+'%2C'+lon+'">Open in Google Maps ↗</a>';
+ renderDetails(f);
  $('pop').hidden=false;document.querySelectorAll('.row').forEach(b=>pressed(b,F[b.dataset.id]===f));
  if(move)focus(geom(f));else{manual();cy+=Math.max(0,lastTapY-(H-$('pop').offsetHeight-(innerWidth<=760?45:119)))/s}
  repaint()
@@ -345,13 +412,13 @@ function draw(){
  if(textAt(n,viewX(x),viewY(y),n==='Vytauto g.'?'#15394b':'#45586a',12,650,a))named.add(n)
  }
  }
- for(const [f,g] of items)if(g.length>2&&!named.has(f.n)&&lineLabel(f.n,g,true))named.add(f.n);
+ for(const [f,g] of items)if(g.length>2&&!named.has(f.n)&&lineLabel(locationText(f.n),g,true))named.add(f.n);
  for(const [n,x,y,min] of places)if(s>=min&&(n!=='Palanga'||s<.19)){
  const town=min<.1;
- textAt(town?n.toUpperCase():n,viewX(x),viewY(y),n==='Birutė Park'?'#477453':town?'#405368':'#486479',town?15:13,650)
+ textAt(town?n.toUpperCase():locationText(n),viewX(x),viewY(y),n==='Birutė Park'?'#477453':town?'#405368':'#486479',town?15:13,650)
  }
  let sea=data.ground.sea[0][0],coastX=0;for(let i=1;i<sea.length-4;i+=2)if(sea[i]>=cy){coastX=sea[i-1];break}
- if(viewX(coastX)>100)textAt('B A L T I C   S E A',Math.min(viewX(coastX)-67,W*.125),H*.51,'#458298',12,550,-Math.PI/2,false,'#b9dfec');
+ if(viewX(coastX)>100)textAt(t('sea'),Math.min(viewX(coastX)-67,W*.125),H*.51,'#458298',12,550,-Math.PI/2,false,'#b9dfec');
  for(const {n,g,l,b} of streets)if(l*s>65&&!named.has(n)&&inView(b)&&lineLabel(n,screen(g)))named.add(n);
  if(s>=1.55)for(const [n,[x,y]] of Object.entries(data.ad)){if(Math.abs(x-cx)*s<W/2&&Math.abs(y-cy)*s<H/2)textAt(n.split(' ').pop(),viewX(x),viewY(y),'#716d65',10,500,0,false,'#f5f2eb')}
  const meters=[5,10,20,25,50,100,200,250,500,1000,2000,5000].filter(v=>v*s<Math.min(96,W*.28)).pop()||5;
@@ -399,7 +466,7 @@ cv.onpointermove=e=>{
 cv.onpointerup=e=>{
  if(!pointers.has(e.pointerId))return;
  pointers.delete(e.pointerId);cv.style.cursor='grab';
- if(start){let f=hit(...start,true);lastTapY=start[1];if(f)select(f);else if(selection)resetDetails();else{clearQuery();nearby([cx+(start[0]-W/2)/s,cy+(start[1]-H/2)/s],'map pin',false)}}start=null
+ if(start){let f=hit(...start,true);lastTapY=start[1];if(f)select(f);else if(selection)resetDetails();else{clearQuery();nearby([cx+(start[0]-W/2)/s,cy+(start[1]-H/2)/s],'',false)}}start=null
 };
 cv.onpointercancel=cv.onlostpointercapture=e=>{pointers.delete(e.pointerId);start=null};
 const q=$('query'),res=$('results'),addresses=Object.entries(data.ad),indexed=addresses.map(([n,p])=>[norm(n),n,p]),roadIndex=new Map();
@@ -407,18 +474,49 @@ for(const {n,g} of streets)if(!roadIndex.has(n))roadIndex.set(n,g);
 function search(){
  let key=norm(q.value);$('clear').hidden=!q.value;res.replaceChildren();res.hidden=!key;if(!key)return;
  const results=[];
- function add(n,h,fn,rank){const b=button('',()=>{q.value=n;res.hidden=true;q.blur();fn()});const t=document.createElement('span'),sm=document.createElement('small');t.textContent=n;sm.textContent=h;t.append(sm);b.append(t);results.push([rank,b])}
- for(let f of F)if(listed(f)&&norm(f.n+' '+f.d).includes(key))add(f.n,titleFor(f)+' · '+desc(f),()=>{if(!active(f))setMode('all');anchor=null;populate();select(f,true)},norm(f.n)===key?0:2);
- for(const [n,g] of roadIndex)if(norm(n).includes(key))add(n,'Street · view on map',()=>{nearby(along(g,length(g)/2),n+' midpoint');focusStreet=g;focus(g)},norm(n)===key?1:3);
- for(const [n,x,y] of places)if(norm(n).includes(key))add(n,'Landmark or area',()=>nearby([x,y],n),1);
- if(/\d/.test(key))for(const [k,n,p] of indexed)if(k.includes(key))add(n,'Address · check nearby parking signs',()=>nearby(p,n),k===key?0:1);
+ const matches=n=>n && (norm(n).includes(key)||norm(locationsLT[n]||'').includes(key));
+ function add(name,h,fn,rank){const n=locationText(name);const b=button('',()=>{chosenName=name;q.value=n;res.hidden=true;q.blur();fn()});const nameEl=document.createElement('span'),sm=document.createElement('small');nameEl.textContent=n;sm.textContent=h;nameEl.append(sm);b.append(nameEl);results.push([rank,b])}
+ for(let f of F)if(listed(f)&&[f.n,f.d,f.h].some(matches))add(f.n,titleFor(f)+' · '+desc(f),()=>{if(!active(f))setMode('all');anchor=null;populate();select(f,true)},[f.n,locationsLT[f.n]].some(n=>n&&norm(n)===key)?0:2);
+ for(const [n,g] of roadIndex)if(norm(n).includes(key))add(n,t('street'),()=>{nearby(along(g,length(g)/2),n);focusStreet=g;focus(g);populate()},norm(n)===key?1:3);
+ for(const [n,x,y] of places)if(matches(n))add(n,t('landmark'),()=>nearby([x,y],n),1);
+ if(/\d/.test(key))for(const [k,n,p] of indexed)if(k.includes(key))add(n,t('address'),()=>nearby(p,n),k===key?0:1);
  results.sort((a,b)=>a[0]-b[0]).slice(0,12).forEach(([,b])=>res.append(b));
- if(!results.length)res.innerHTML='<p>No match. Try just the street name.</p>'
+ if(!results.length)res.innerHTML='<p>'+t('noMatch')+'</p>'
 }
-q.oninput=q.onfocus=search;q.onkeydown=e=>{if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();const b=res.querySelector('button');if(b)e.key==='Enter'?b.click():b.focus()}};
-function clearQuery(){q.value='';search()}
+let chosenName=null;
+q.oninput=()=>{chosenName=null;search()};q.onfocus=search;q.onkeydown=e=>{if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();const b=res.querySelector('button');if(b)e.key==='Enter'?b.click():b.focus()}};
+function clearQuery(){chosenName=null;q.value='';search()}
 $('clear').onclick=()=>{clearQuery();anchor=null;resetDetails();populate();q.focus()};
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))res.hidden=true});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search,#languages'))res.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!res.hidden)res.hidden=true;else if(!$('guide').open)resetDetails()}});
-resize();season(summer);new ResizeObserver(resize).observe(cv);
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ for(const el of document.querySelectorAll('[data-msg]'))el.textContent=t(el.dataset.msg);
+ for(const el of document.querySelectorAll('[data-aria]'))el.setAttribute('aria-label',t(el.dataset.aria));
+ for(const el of document.querySelectorAll('[data-lang]'))pressed(el,el.dataset.lang===lang);
+ for(const el of $('areas').children){
+  el.textContent=locationText(areas[el.dataset.area][0]);
+  if(el.dataset.area==='5'){el.title=t('northLabel');el.setAttribute('aria-label',el.title)}
+ }
+ $('fit').title=t('reset');
+ q.placeholder=t('placeholder');
+ if(chosenName)q.value=locationText(chosenName);
+ renderSeason();
+ if(selection)renderDetails(selection);
+ if(!res.hidden)search();
+ const scroll=$('list').scrollTop;
+ populate();
+ $('list').scrollTop=scroll;
+ repaint();
+}
+for(const el of document.querySelectorAll('[data-lang]')){
+ el.onclick=()=>{
+  lang=el.dataset.lang;
+  try { localStorage.setItem('palanga.language',lang) } catch { /* Session only. */ }
+  applyLanguage();
+ };
+}
+applyLanguage();
+resize();
+new ResizeObserver(resize).observe(cv);
 </script></body></html>

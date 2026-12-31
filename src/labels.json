@@ -1,0 +1,450 @@
+{
+  "title": {
+    "lt": "Palanga · Stovėjimo vietos",
+    "en": "Palanga · Parking map"
+  },
+  "language": {
+    "lt": "Kalba",
+    "en": "Language"
+  },
+  "info": {
+    "lt": "Taisyklės ir šaltiniai",
+    "en": "Parking rules and sources"
+  },
+  "map": {
+    "lt": "Interaktyvus stovėjimo vietų žemėlapis",
+    "en": "Interactive parking map"
+  },
+  "mapHelp": {
+    "lt": "Palangos žemėlapis. Judėkite rodyklėmis, mastelį keiskite klavišais + ir −. Kainas rasite pasirinkę vietą sąraše.",
+    "en": "Map of Palanga. Use arrow keys to pan and + or − to zoom. Select a location from the list for rates."
+  },
+  "search": {
+    "lt": "Gatvės ar adreso paieška",
+    "en": "Search streets and addresses"
+  },
+  "clear": {
+    "lt": "Išvalyti paiešką",
+    "en": "Clear search"
+  },
+  "zoomIn": {
+    "lt": "Priartinti",
+    "en": "Zoom in"
+  },
+  "zoomOut": {
+    "lt": "Atitolinti",
+    "en": "Zoom out"
+  },
+  "reset": {
+    "lt": "Grįžti į Palangos centrą",
+    "en": "Reset to Palanga centre"
+  },
+  "close": {
+    "lt": "Uždaryti informaciją",
+    "en": "Close details"
+  },
+  "areas": {
+    "lt": "Pasirinkti vietovę",
+    "en": "Jump to area"
+  },
+  "sidebar": {
+    "lt": "Stovėjimo vietos ir kainos",
+    "en": "Parking prices and locations"
+  },
+  "filter": {
+    "lt": "Filtruoti stovėjimo vietas",
+    "en": "Filter parking options"
+  },
+  "closeGuide": {
+    "lt": "Uždaryti taisykles",
+    "en": "Close rules"
+  },
+  "placeholder": {
+    "lt": "Įveskite gatvę ar adresą",
+    "en": "Search street or address"
+  },
+  "finder": {
+    "lt": "Stovėjimo vietos",
+    "en": "Parking finder"
+  },
+  "credits": {
+    "lt": "„OpenStreetMap“ autoriai",
+    "en": "OpenStreetMap contributors"
+  },
+  "winter": {
+    "lt": "Ne sezono metu",
+    "en": "Off-season"
+  },
+  "winterDates": {
+    "lt": "Rugs. 16 – geg. 14",
+    "en": "16 Sep – 14 May"
+  },
+  "summer": {
+    "lt": "Vasarą",
+    "en": "Summer"
+  },
+  "summerDates": {
+    "lt": "Geg. 15 – rugs. 15",
+    "en": "15 May – 15 Sep"
+  },
+  "localTime": {
+    "lt": "Vietos laiku",
+    "en": "Palanga time"
+  },
+  "pale": {
+    "lt": "Rinkliava tik vasarą",
+    "en": "Summer only · no off-season fee"
+  },
+  "noFee": {
+    "lt": "Be rinkliavos",
+    "en": "No zone fee"
+  },
+  "otherRates": {
+    "lt": "Kiti tarifai",
+    "en": "Separate rates"
+  },
+  "first": {
+    "lt": "1 val. nemokamai",
+    "en": "First hour free"
+  },
+  "limit": {
+    "lt": "Laikas ribotas",
+    "en": "Time limit"
+  },
+  "evHeading": {
+    "lt": "Atvykote elektromobiliu?",
+    "en": "Visiting with an EV?"
+  },
+  "ev": {
+    "lt": "Svečiams galioja įprasti tarifai. Leidimą galite gauti, jei gyvenamąją vietą Palangoje esate deklaravę bent metus be pertraukos.",
+    "en": "Visitors pay standard rates. Individuals need a year of continuous declared residence in Palanga for an EV permit."
+  },
+  "rules": {
+    "lt": "Taisyklės ir šaltiniai",
+    "en": "Rules & sources"
+  },
+  "date": {
+    "lt": "2026-12-29",
+    "en": "29 Dec 2026"
+  },
+  "filter_all": {
+    "lt": "Visos vietos",
+    "en": "All parking"
+  },
+  "filter_no": {
+    "lt": "Be rinkliavos",
+    "en": "No zone fee"
+  },
+  "filter_seasonal": {
+    "lt": "Mokama vasarą",
+    "en": "Summer only"
+  },
+  "filter_paid": {
+    "lt": "Mokamos zonos",
+    "en": "Paid zones"
+  },
+  "filter_short": {
+    "lt": "Trumpam",
+    "en": "Short stays"
+  },
+  "filter_lot": {
+    "lt": "Kiti tarifai",
+    "en": "Separate rates"
+  },
+  "filter_0": {
+    "lt": "Žalioji",
+    "en": "Green"
+  },
+  "filter_1": {
+    "lt": "Raudonoji",
+    "en": "Red"
+  },
+  "filter_2": {
+    "lt": "Geltonoji",
+    "en": "Yellow"
+  },
+  "guide": {
+    "lt": "Stovėjimas Palangoje",
+    "en": "Parking in Palanga"
+  },
+  "signsHeading": {
+    "lt": "Vadovaukitės kelio ženklais",
+    "en": "Read the sign at your space"
+  },
+  "signsBody": {
+    "lt": "Linijos žymi gatvių atkarpas, žymekliai – aikšteles ir atskiras vietas. Ribos apytikslės. Žemėlapyje matysite, kur ieškoti vietos, tačiau nematysite, ar ji laisva. Nepažymėta vieta gali būti privati arba skirta tik tam tikriems vairuotojams. Šviesios spalvos žymi vietas, kur rinkliava taikoma tik vasarą. Mėlyna P žymi vietas be savivaldybės rinkliavos, rudas € – aikšteles su atskirais tarifais. Klaustukas reiškia, kad reikia pasitikrinti, ar aikštelė vieša.",
+    "en": "Coloured lines show listed street sections. Pins mark lots and special bays. Positions, endpoints and street sides are approximate. Only signed municipal spaces use these rates. An unmarked spot may be private or restricted. This guide shows places to look for parking. It cannot show live vacancies. Pale colours retain the summer zones when the municipal fee is off. Blue P markers are other options outside the municipal fee list. Brown € markers have their own terms. A question mark means public access needs checking."
+  },
+  "northHeading": {
+    "lt": "Vytauto g. į šiaurę nuo Jūratės g.",
+    "en": "North on Vytauto g."
+  },
+  "northBody": {
+    "lt": "Nuo Jūratės g. iki Druskininkų g. rinkitės pažymėtas vietas vakarinėje gatvės pusėje. Raudonosios zonos tarifas čia galioja tik vasarą. Atkarpoje iki Gintaro g. ir aikštelėje prie Vytauto g. 87 darbo dienomis mokama tik 07:00–08:00 ir 18:00–24:00, o poilsio ir švenčių dienomis – 07:00–24:00. Atkreipkite dėmesį, kad prie 87 namo aikštelėje ir gatvėje mokėjimo laikas skiriasi.",
+    "en": "Use marked bays on the west side from Jūratės g. to Druskininkų g. The Red fee applies in summer only. Between Jūratės and Gintaro, and in the separate lot by no. 87, summer working days are charged only 07:00–08:00 and 18:00–24:00. On rest days and public holidays the full 07:00–24:00 schedule applies. The lot by no. 87 has different hours from the street beside it."
+  },
+  "nearHeading": {
+    "lt": "Kaip rasti vietą netoliese",
+    "en": "Find nearby options"
+  },
+  "nearBody": {
+    "lt": "Įveskite adresą arba spustelėkite tuščią vietą žemėlapyje. Sąrašo viršuje matysite artimiausias vietas. Atstumas matuojamas tiesia linija iki artimiausio pažymėtos atkarpos taško. Pėsčiomis kelias gali būti ilgesnis. Nuorodos į „Google Maps“ rodo apytikslę vietą ir veikia tik prisijungus prie interneto. Patikrinkite ženklus, ypač prie parduotuvių ir per renginius.",
+    "en": "Tap a blank point or search for an address to sort parking by straight-line distance to the nearest part of each marked section. Actual walks can be longer. Map links open online at an approximate location. Confirm access and signs, especially at shopping centres and during events."
+  },
+  "paymentHeading": {
+    "lt": "Sumokėkite iškart pastatę automobilį",
+    "en": "Municipal zones · pay on arrival"
+  },
+  "paymentBody": {
+    "lt": "Zoną pasitikrinkite kelio ženkle. Mokėti galite parkomate, SMS žinute numeriu 1332 arba programėlėmis „uniPark“, „Flowbird“, „carOne“ ir „ParkMan“. Gali būti taikomi papildomi paslaugų mokesčiai. Kitu laiku savivaldybės rinkliava netaikoma.",
+    "en": "Use a meter, SMS to 1332, uniPark, Flowbird, carOne or ParkMan. Service fees may apply. Check the zone on the sign. Outside the hours shown, the municipal zone fee does not apply."
+  },
+  "hourHeading": {
+    "lt": "Pirmoji valanda nemokama",
+    "en": "First hour free"
+  },
+  "hourBody": {
+    "lt": "Už priekinio stiklo matomoje vietoje palikite užrašytą atvykimo laiką. Prie vaistinės Vytauto g. 33 ši lengvata galioja visus metus. Vasarą ji taip pat taikoma prie vaistinės Plytų g. 9, Jūratės ir Vytauto gatvių sankryžos aikštelėje ir Kretingos g. 1–7 aikštelėje. Pastaroji zonų apraše priskirta žaliajai zonai, o lengvatos punkte minima raudonoji. Vėlesnių valandų tarifą patikrinkite vietoje.",
+    "en": "Display your arrival time visibly behind the windscreen. Use only signed bays at Vytauto g. 33 year-round. Summer also includes the pharmacy at Plytų g. 9, the Jūratės and Vytauto junction lot and the Kretingos g. 1–7 lot. For Kretingos, the city lists Green in the zone description and mentions Red in the exemption. Confirm the rate on the sign after one hour."
+  },
+  "twoHoursHeading": {
+    "lt": "Ne ilgiau kaip 2 valandas",
+    "en": "Two-hour maximum"
+  },
+  "twoHoursBody": {
+    "lt": "Šis ribojimas galioja J. Janonio g. tarp Senojo Turgaus ir Kretingos gatvių, o ne sezono metu – ir Jūratės bei Vytauto gatvių sankryžos aikštelėje. Patikrinkite ženkle nurodytas valandas ir už priekinio stiklo palikite atvykimo laiką.",
+    "en": "Check posted hours and display arrival time on J. Janonio g. between Senojo Turgaus and Kretingos, and at the Jūratės and Vytauto lot in the off-season."
+  },
+  "permitHeading": {
+    "lt": "Leidimas elektromobiliui",
+    "en": "EV permits"
+  },
+  "permitBody": {
+    "lt": "15 € kainuojantį metinį leidimą gali gauti grynojo elektromobilio savininkas ar valdytojas, bent metus be pertraukos deklaravęs gyvenamąją vietą Palangoje. Palangoje registruotiems juridiniams asmenims taikomos atskiros sąlygos. Vien elektromobilis teisės į lengvatą nesuteikia.",
+    "en": "A private driver applying for the €15 annual permit must have declared residence in Palanga continuously for at least one year and drive a fully electric car. A separate rule covers legal entities registered in Palanga. Visiting in an EV alone gives no discount."
+  },
+  "sources": {
+    "lt": "Šaltiniai · tikrinta 2026-12-29",
+    "en": "Sources · checked 29 December 2026"
+  },
+  "decision": {
+    "lt": "Tarybos sprendimas T2-124",
+    "en": "Council decision T2-124"
+  },
+  "decisionNote": {
+    "lt": "2026-04-30 patvirtinti tarifai, lengvatos ir gatvių sąrašai",
+    "en": "30 April 2026, tariffs, exemptions and street lists"
+  },
+  "offNotice": {
+    "lt": "Stovėjimo tvarka iki 2027 m. gegužės 14 d.",
+    "en": "City off-season notice through 14 May 2027"
+  },
+  "summerRates": {
+    "lt": "Vasaros tarifai",
+    "en": "City summer rates"
+  },
+  "evInfo": {
+    "lt": "Elektromobiliai ir mokėjimo būdai",
+    "en": "EV and payment guidance"
+  },
+  "limits": {
+    "lt": "Stovėjimo laiko ribojimai",
+    "en": "Parking authority time limits"
+  },
+  "official": {
+    "lt": "Oficialus žemėlapis",
+    "en": "Official map"
+  },
+  "lrt": {
+    "lt": "LRT, 2026 m. liepa",
+    "en": "LRT, July 2026"
+  },
+  "lrtText": {
+    "lt": "apie nemokamą stovėjimą prie arenos, Malūno, Ganyklų ir Sodų gatvėse. Vietos pažymėtos pagal „OpenStreetMap“ duomenis.",
+    "en": "free parking reports for the arena, Malūno, Ganyklų and Sodų. Individual bays located using OpenStreetMap."
+  },
+  "arenaSource": {
+    "lt": "Stovėjimas prie sporto centro",
+    "en": "Sports centre parking"
+  },
+  "lotRates": {
+    "lt": "skelbiami tarifai",
+    "en": "reported rates"
+  },
+  "sourceIntro": {
+    "lt": "Neoficialus žemėlapis veikia be interneto. Žemėlapio duomenys ©",
+    "en": "Independent offline guide. The street list was matched to roads and addresses from ©"
+  },
+  "licence": {
+    "lt": "(2026-12-29). Geografinių duomenų licencija –",
+    "en": "(29 Dec 2026). Embedded geographic data available under"
+  },
+  "coverage": {
+    "lt": "Paieška apima tik šio žemėlapio teritoriją. Prieš kelionę pasitikrinkite, ar tvarka nepasikeitė.",
+    "en": "Search covers only the included map area. Check for changes before future visits."
+  },
+  "sea": {
+    "lt": "B A L T I J O S   J Ū R A",
+    "en": "B A L T I C   S E A"
+  },
+  "northLabel": {
+    "lt": "Vytauto gatvės šiaurinė dalis",
+    "en": "Northern Vytauto Street"
+  },
+  "zone": {
+    "lt": "Zona",
+    "en": "Zone"
+  },
+  "halfHour": {
+    "lt": "30 min.",
+    "en": "30 min"
+  },
+  "hour": {
+    "lt": "1 val.",
+    "en": "1 hour"
+  },
+  "summerHours": {
+    "lt": "Kasdien 07:00–24:00",
+    "en": "Daily 07:00–24:00"
+  },
+  "winterHours": {
+    "lt": "Kasdien 08:00–20:00",
+    "en": "Daily 08:00–20:00"
+  },
+  "summerTip": {
+    "lt": "Vytauto g. žymekliai * ir 87 rodo vietas, kur mokėjimo laikas kitoks.",
+    "en": "Special hours on Vytauto g. at * and the lot marked 87. Tap a line or pin for details."
+  },
+  "winterTip": {
+    "lt": "Rinkliava taikoma tik penkiose vietose. Pasirinkite vietą ir patikrinkite ribojimus.",
+    "en": "Five locations charge a zone fee. Tap a line or pin for details. Check signs for time limits."
+  },
+  "summerZone": {
+    "lt": "{zone} zona · tik vasarą",
+    "en": "Summer {zone} · fee off"
+  },
+  "access": {
+    "lt": "Neaišku, ar aikštelė vieša",
+    "en": "Access unconfirmed"
+  },
+  "outside": {
+    "lt": "Be miesto rinkliavos",
+    "en": "Outside zone fees"
+  },
+  "separate": {
+    "lt": "Atskiras tarifas",
+    "en": "Separate tariff"
+  },
+  "zoneTitle": {
+    "lt": "{zone} zona",
+    "en": "{zone} zone"
+  },
+  "specialTitle": {
+    "lt": "{zone} zona · kitoks mokėjimo laikas",
+    "en": "{zone} zone · special hours"
+  },
+  "maxTwo": {
+    "lt": "Iki 2 val. be rinkliavos",
+    "en": "2 hours maximum · no zone fee"
+  },
+  "offSeason": {
+    "lt": "Ne sezono metu – be rinkliavos",
+    "en": "No off-season zone fee"
+  },
+  "noMunicipal": {
+    "lt": "Miesto rinkliava netaikoma",
+    "en": "No municipal zone fee"
+  },
+  "firstHour": {
+    "lt": "Pirmoji valanda nemokama",
+    "en": "First hour free"
+  },
+  "rate": {
+    "lt": "{price}/val.",
+    "en": "{price} / hour"
+  },
+  "specialRate": {
+    "lt": "{price}/val. · kitoks mokėjimo laikas",
+    "en": "{price} / hour · special hours"
+  },
+  "displayTime": {
+    "lt": "Už priekinio stiklo palikite atvykimo laiką. Patikrinkite, kada galioja ribojimas.",
+    "en": "Display arrival time and check signs for the hours of the limit."
+  },
+  "summerSpecial": {
+    "lt": "Vasarą {price}/val. Darbo dienomis mokama tik 07:00–08:00 ir 18:00–24:00, poilsio ir švenčių dienomis – 07:00–24:00.",
+    "en": "Summer Red rate {price} / hour. On workdays, pay only 07:00–08:00 and 18:00–24:00. Rest days and holidays 07:00–24:00."
+  },
+  "disputed": {
+    "lt": "Šaltiniuose nurodyti skirtingi vasaros tarifai. Patikrinkite kainą ir laiko ribojimus vietoje.",
+    "en": "Summer rate disputed. Check signs for prices, access and time limits."
+  },
+  "summerRate": {
+    "lt": "Vasarą {price}/val. Pasitikrinkite, kam ir kiek laiko leidžiama stovėti.",
+    "en": "Summer {zone} rate {price} / hour. Check signs for access and time limits."
+  },
+  "firstDisputed": {
+    "lt": "Už stiklo palikite atvykimo laiką. Savivaldybė mini ir žaliąją, ir raudonąją zoną. Kitos valandos kainą patikrinkite vietoje.",
+    "en": "Display arrival time behind the windscreen. The city lists Green and also mentions Red. Check the sign for the next hour."
+  },
+  "afterFirst": {
+    "lt": "Už priekinio stiklo palikite atvykimo laiką. Vėliau mokamomis valandomis – {price}/val.",
+    "en": "Display arrival time behind the windscreen. Then {price} / hour during paid hours."
+  },
+  "specialHours": {
+    "lt": "Darbo dienomis 08:00–18:00 nemokamai. Mokama 07:00–08:00 ir 18:00–24:00, poilsio ir švenčių dienomis – 07:00–24:00.",
+    "en": "Workdays free 08:00–18:00. Pay 07:00–08:00 and 18:00–24:00. Rest days and public holidays 07:00–24:00."
+  },
+  "arrival": {
+    "lt": "30 min. – {price} · {hours}. Sumokėkite iškart.",
+    "en": "{price} / 30 min · {hours}. Pay on arrival."
+  },
+  "count": {
+    "lt": "Vietos · {count}",
+    "en": "Parking · {count}"
+  },
+  "distance": {
+    "lt": "Atstumas tiesia linija · {name}",
+    "en": "Straight-line distance from {name}"
+  },
+  "church": {
+    "lt": "Nuo bažnyčios · kitą tašką pasirinkite žemėlapyje",
+    "en": "From the church · tap a blank point to change"
+  },
+  "west": {
+    "lt": "Vakarinė gatvės pusė ir gretimos aikštelės",
+    "en": "West-side bays and nearby lots first"
+  },
+  "nearby": {
+    "lt": "Pasirinkite tašką žemėlapyje ir matysite vietas šalia",
+    "en": "Tap a point to find nearby parking"
+  },
+  "maps": {
+    "lt": "Atidaryti „Google Maps“ ↗",
+    "en": "Open in Google Maps ↗"
+  },
+  "pin": {
+    "lt": "pasirinktas taškas",
+    "en": "map pin"
+  },
+  "midpoint": {
+    "lt": "{name} vidurys",
+    "en": "{name} midpoint"
+  },
+  "street": {
+    "lt": "Gatvė · rodyti žemėlapyje",
+    "en": "Street · view on map"
+  },
+  "landmark": {
+    "lt": "Lankytina vieta arba rajonas",
+    "en": "Landmark or area"
+  },
+  "address": {
+    "lt": "Adresas · patikrinkite stovėjimo ženklus",
+    "en": "Address · check nearby parking signs"
+  },
+  "noMatch": {
+    "lt": "Nerasta. Įveskite tik gatvės pavadinimą.",
+    "en": "No match. Try just the street name."
+  }
+}
