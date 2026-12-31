@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palanga · Parking map</title>
+<style>
+*{box-sizing:border-box} :root{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142e42;background:#fff;--muted:#566c7b;--rule:#e1e9ed;--navy:#12364b;--blue:#126891;--shadow:0 2px 6px #16344815,0 6px 21px #16344812}
+body,h1,h2,p{margin:0}body{display:grid;grid-template-columns:clamp(335px,27vw,400px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;background:none;padding:0;display:flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#edf4f7}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #2699da;outline-offset:-3px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}a{color:var(--blue)}[hidden]{display:none!important}
+header{padding:24px 23px 20px;display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--rule)}
+.logo{width:46px;height:50px;border-radius:13px;color:white;background:var(--navy);display:grid;place-items:center;position:relative;overflow:hidden}.logo b{font-size:30px;line-height:32px;position:absolute;top:2px}.logo svg{width:48px;height:20px;color:#7fe1dd;position:absolute;bottom:0}
+h1{font-size:26px;letter-spacing:-.9px;line-height:1.15}header p{font-size:14px;color:var(--muted);margin-top:2px}
+.icon{width:40px;height:40px;border-radius:10px;flex:none}header .icon{margin-left:auto;color:#496779}
+aside{display:flex;flex-direction:column;overflow:auto;padding:21px 23px 16px;scrollbar-width:thin}
+#map{grid-row:1/3;grid-column:2;position:relative;isolation:isolate;overflow:hidden;background:#eaece6;border-left:1px solid #cedade}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;background:#eff3f5;padding:4px;gap:3px}.tabs button{padding:9px 3px;border-radius:9px;flex-direction:column;gap:1px;color:#496070;font-weight:650;font-size:14px}.tabs small{font-weight:450;font-size:12px}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}.tabs button:hover:not([aria-pressed=true]){background:#e2ebef}
+.hours{display:flex;align-items:center;gap:7px;margin:15px 0;color:#315569;font-size:14px;font-weight:550}.hours svg{width:17px}.hours span{margin-left:auto;color:var(--muted);font-size:12px;font-weight:400}
+.rate{display:grid;grid-template-columns:1fr 64px 64px;gap:8px;align-items:center;text-align:right;font-size:14px;width:100%;padding:10px 0;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--rule)}.rate:first-child,.eyebrow{text-transform:uppercase;letter-spacing:1.25px;font-size:10.5px;font-weight:700;color:var(--muted)}.rate:first-child{padding:1px 0 7px}.rate span:first-child{text-align:left;display:flex;align-items:center;gap:9px;font-weight:600}.swatch{width:23px;border-radius:12px;height:7px;background:var(--c);flex:none}.rate b{font-size:16px;letter-spacing:-.3px}.rate:last-child{border-bottom:0}
+#explain{color:var(--muted);font-size:13px;margin:1px 0 15px}
+.group{margin:3px 0 7px;display:flex;align-items:center;justify-content:space-between;gap:8px}.group select{font-size:13px;border:1px solid #d5e0e5;border-radius:7px;background:white;padding:5px 6px}
+#list{max-height:clamp(210px,32vh,370px);overflow:auto;scrollbar-width:thin;flex:none;margin:0 -7px}
+.row{width:100%;justify-content:start;padding:9px 7px;text-align:left;border-radius:9px;line-height:1.3;gap:10px}.row b,.row small{display:block}.row b{font-size:14px;font-weight:600}.row small{font-size:12px;margin-top:3px;color:var(--muted)}.row svg{margin-left:auto;flex:none;width:15px;color:#79919d}
+.row[aria-pressed=true]{background:#e6f4f7}.disk{display:grid;place-items:center;color:#fff;background:var(--c);border-radius:50%;width:24px;height:24px;font-size:12px;font-weight:700;flex:none}.disk.gold{color:#4b3200}
+#key{display:flex;flex-wrap:wrap;gap:6px 14px;padding:13px 0;font-size:12px;color:#435e70}.keypart{display:flex;gap:6px;align-items:center}.keypart b{display:grid;place-items:center;font-size:11px;width:25px;height:20px;border-radius:6px;color:white;background:var(--navy)}.keypart:last-child b{background:#664898}
+#bottom{margin-top:auto}.ev{display:flex;gap:11px;padding:13px;border-radius:12px;background:#eaf5f6;color:#204857;font-size:13px}.ev b{display:block;margin-bottom:3px;font-size:14px}.ev svg{color:#0a7377}.footer{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);margin-top:10px;font-size:12px}.footer button{padding:6px 0;color:var(--blue);font-weight:600}.footer svg{width:15px}
+.float{background:white;border-radius:13px;box-shadow:var(--shadow);border:1px solid #122f4312}
+.search{position:absolute;top:20px;left:20px;width:min(342px,100% - 104px);z-index:3}.field{display:flex;gap:10px;align-items:center;padding:0 13px;color:#465e6e}.field input{width:100%;min-width:0;height:47px;border:0;background:transparent;color:var(--navy);font-size:15px;outline:none}.field input::placeholder{color:#58707f}.field:focus-within{box-shadow:inset 0 0 0 2px #2281b2;border-radius:12px}#clear{width:28px;height:38px;flex:none}
+#results{border-top:1px solid var(--rule);max-height:min(350px,48vh);overflow:auto;padding:5px}#results button{padding:10px;justify-content:flex-start;background:white;text-align:left;width:100%;font-size:14px;border-radius:7px}#results button:hover{background:#eef6fa}#results small{display:block;color:var(--muted)}#results p{font-size:13px;padding:10px}
+#tools{display:grid;gap:10px;position:absolute;right:18px;top:19px}#tools .icon{width:44px;height:44px}.pair button+button{border-top:1px solid var(--rule);border-radius:0 0 12px 12px}
+#areas{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;gap:1px;padding:4px;max-width:calc(100% - 36px);overflow:auto;scrollbar-width:none}#areas button{font-size:13px;font-weight:550;white-space:nowrap;min-height:36px;padding:6px 14px;border-radius:9px}#areas button[aria-pressed=true]{background:#dfeff3;color:#114964}
+.credit{position:absolute;bottom:0;right:0;font-size:11px;padding:2px 6px;background:#fffd;color:#435866;border-radius:5px 0 0}.credit a{color:inherit}
+#scale{font-size:11px;font-weight:600;position:absolute;bottom:9px;left:17px;text-align:center;text-shadow:0 0 3px white}#scale:after{content:'';display:block;height:4px;border:2px solid currentColor;border-top:none}
+#pop{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);width:min(360px,100% - 30px);padding:16px 18px;z-index:2}#pop h2{font-size:18px;line-height:1.25;margin:5px 22px 4px 0;letter-spacing:-.4px}#pop p{font-size:13px;color:#415c6b}#pop .cost{margin-top:9px;font-size:14px;font-weight:650}#pop .note{margin-top:7px}#pop .icon,dialog .icon{position:absolute;top:5px;right:5px}#pop .eyebrow{display:flex;align-items:center;gap:7px}
+dialog{border:none;width:min(485px,94vw);padding:27px;border-radius:17px;color:var(--navy);max-height:85dvh}dialog::backdrop{background:#102e4359}dialog h2{font-size:23px;letter-spacing:-.5px}dialog h3{margin:17px 0 4px;font-size:15px}dialog p,dialog li{font-size:14px;line-height:1.55;color:#425c6c}dialog ul{padding-left:19px;margin:5px 0}dialog li{margin:4px 0}
+@media(min-height:850px) and (min-width:761px){#list{max-height:36vh}.row{padding-block:11px}}
+@media(max-width:760px){
+body{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) min(39dvh,313px)}
+header{padding:8px 14px;gap:10px}.logo{width:32px;height:36px;border-radius:9px}.logo b{font-size:22px;line-height:23px}.logo svg{width:36px;height:15px}
+h1{font-size:20px}header p{font-size:12px;margin:0}#map{grid-row:2;grid-column:1;border:0}
+aside{padding:12px 16px 24px;box-shadow:0 -3px 15px #15344a14;z-index:1}.tabs button{padding:5px}.hours{margin:9px 0}.rate{padding:6px 0}.rate:first-child{padding:0 0 4px}#explain{margin:3px 0 10px}.group{margin-top:7px}#list{max-height:none;overflow:visible}
+.search{left:10px;top:10px;width:min(325px,100% - 74px)}.field input{height:43px;font-size:16px}.field{gap:7px;padding:0 10px}#results{max-height:calc(50dvh - 106px)}
+#tools{top:10px;right:10px;gap:7px}#areas{left:10px;max-width:calc(100% - 20px);transform:none;bottom:28px}#areas button{font-size:12px;padding:5px 10px;min-height:35px}#pop{bottom:24px;padding:11px 14px}#pop:not([hidden]) ~ #areas{display:none}#pop h2{font-size:16px}#pop .cost,#pop .note{margin-top:4px}#pop p{font-size:12px}#scale{bottom:5px}#tools .icon{height:42px}
+}
+@media(max-height:550px) and (max-width:760px){header{display:none}body{grid-template-rows:0 minmax(0,1fr) 32dvh}#areas{max-width:calc(100% - 80px)}#tools{gap:3px}#tools .icon{height:35px}}
+
+@media(min-width:761px){
+#list.winter{max-height:none}
+#list:not(.winter){max-height:clamp(170px,calc(100dvh - 668px),420px)}
+@media(max-height:930px){
+header{padding:18px 22px 16px}
+aside{padding:16px 21px 10px}
+.hours{margin:12px 0}
+#explain{margin:0 0 11px}
+.row{padding-block:8px}
+#key{padding:11px 0}
+.footer{margin-top:5px}
+}
+@media(max-height:800px){
+header{padding:13px 20px}
+aside{padding:13px 20px 9px}
+.row{padding-block:6px}
+.ev{padding:10px;font-size:12px}
+.hours{margin:9px 0}
+}
+}
+@media(max-width:760px){#tools{top:65px}#tools .icon{height:40px;width:40px}.search{width:calc(100% - 20px)}#areas button{flex:1;padding-inline:8px}#areas{width:calc(100% - 20px)}}
+@media(max-width:366px){#areas button{padding-inline:6px;font-size:11px}}
+@media(max-height:600px) and (max-width:760px){#tools{top:8px}.search{width:calc(100% - 70px)}#pop{bottom:4px;max-height:calc(100% - 64px);overflow:auto}}
+
+#pale{flex-basis:100%}#pale i{display:block;width:42px;height:9px;border-radius:5px;background:linear-gradient(90deg,#89c9b1 33%,#efa1a9 33% 66%,#f4d178 66%)}
+#key{display:grid;grid-template-columns:1fr 1fr;gap:7px 9px;padding:0 0 13px}#pale{grid-column:span 2}
+#key .keypart b{width:22px}.keypart{gap:5px}
+#filter{max-width:56%;font-weight:550}#distance{font-size:12px;color:var(--muted);padding-bottom:5px}
+#list{scrollbar-width:thin;scrollbar-color:#b4c8d1 transparent}
+.row .fee{font-size:12px;font-weight:600;display:block;margin-top:3px;color:#2d5970}
+.row .detail{flex:1;min-width:0}.row .away{white-space:nowrap;font-size:12px;color:#556c7c;align-self:flex-start;padding-top:2px}
+.row{gap:8px}.row small{font-size:12px}.row .disk{align-self:flex-start;margin-top:2px}
+#areas button{padding:6px 10px}#areas button[aria-pressed=true]{box-shadow:0 1px 3px #193e5214}
+#guide{font-size:14px}#pop a{font-size:13px;display:inline-block;margin-top:7px;font-weight:600}
+#bottom{padding-top:10px}.ev{padding:9px 11px;font-size:12px}.ev b{font-size:13px}
+#explain{margin-bottom:11px}.hours{margin:8px 0}.rate{padding:7px 0}
+@media(min-width:761px){
+ #list:not(.winter){max-height:clamp(205px,calc(100dvh - 684px),660px);flex:1 0 205px}
+ aside:has(#pale:not([hidden])) #list:not(.winter){max-height:clamp(215px,calc(100dvh - 609px),710px)}
+ aside{padding:14px 19px 9px}header{padding:14px 19px}
+ .tabs button{padding:7px 2px}
+}
+@media(max-width:760px){
+ #areas{width:calc(100% - 20px);bottom:26px;display:grid;grid-template-columns:repeat(3,1fr);padding:2px}
+ #areas button{font-size:12px;padding:3px;min-height:29px}
+ #key{padding-bottom:7px;gap:6px}#explain{font-size:12px;margin-bottom:8px}.rate{padding:5px 0}
+ #pop{max-height:calc(100% - 84px);overflow:auto}#pop a{margin-top:3px}
+}
+@media(max-height:660px) and (max-width:760px){#areas{display:flex;width:auto;right:8px;max-width:calc(100% - 20px);overflow:auto}#areas button{padding-inline:8px}}
+</style></head>
+<body>
+<header><div class="logo" aria-hidden="true"><b>P</b><svg viewBox="0 0 46 18"><path d="M-1 6q6-5 12 0t12 0t12 0t12 0M-1 12q6-5 12 0t12 0t12 0t12 0"/></svg></div><div><h1>Palanga</h1><p>Parking finder</p></div><button class="icon" aria-label="Parking rules and sources" id="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button></header>
+<main id="map" aria-label="Interactive parking map">
+<canvas tabindex="0" aria-label="Map of Palanga. Use arrow keys to pan and + or − to zoom. Select a location from the list for rates."></canvas>
+<div class="search float"><div class="field"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="text" aria-label="Search streets and addresses" autocomplete="off" placeholder="Find parking near an address"><button id="clear" hidden aria-label="Clear search">✕</button></div><div id="results" hidden></div></div>
+<div id="tools"><div class="float pair"><button class="icon" id="plus" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button class="icon" id="minus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><button class="float icon" id="fit" aria-label="Reset to Palanga centre" title="Reset to Palanga centre"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div id="pop" class="float" hidden><button class="icon" id="close" aria-label="Close details">✕</button><div id="details" aria-live="polite"></div></div>
+<nav id="areas" class="float" aria-label="Jump to area"></nav>
+<div id="scale"></div><div class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL</div>
+</main>
+<aside aria-label="Parking prices and locations">
+<div class="tabs"><button id="winter">Off-season<small>16 Sep – 14 May</small></button><button id="summer">Summer<small>15 May – 15 Sep</small></button></div>
+<div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b id="hours"></b><span>Palanga time</span></div>
+<div id="rates" aria-live="polite"></div>
+<p id="explain"></p>
+<div id="key">
+<div class="keypart" id="pale"><i></i>Summer only · no off-season fee</div>
+<div class="keypart"><b style="background:#2166ae">P</b>No zone fee</div><div class="keypart"><b style="background:#894a25">€</b>Separate rates</div>
+<div class="keypart"><b>1h</b>First hour free</div><div class="keypart"><b>2h</b>Time limit</div></div>
+<div class="group"><div class="eyebrow" id="count"></div><select id="filter" aria-label="Filter parking options"><option value="all">All parking</option><option value="no">No zone fee</option><option value="seasonal">Summer only</option><option value="paid">Paid zones</option><option value="short">Short stays</option><option value="lot">Separate rates</option><option value="0">Green</option><option value="1">Red</option><option value="2">Yellow</option></select></div>
+<div id="distance"></div><div id="list"></div>
+<div id="bottom"><div class="ev"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg><div><b>Visiting with an EV?</b>Visitors pay standard rates. Individuals need a year of continuous declared residence in Palanga for an EV permit.</div></div>
+<div class="footer"><button id="rules">Rules &amp; sources <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><span>29 Dec 2026</span></div></div>
+</aside>
+<dialog id="guide"><button class="icon" aria-label="Close rules" onclick="this.parentNode.close()">✕</button>
+<h2>Parking in Palanga</h2>
+<h3>Read the sign at your space</h3><p>Coloured lines show listed street sections. Pins mark lots and special bays. Positions, endpoints and street sides are approximate. Only signed municipal spaces use these rates. An unmarked spot may be private or restricted. This guide shows places to look for parking. It cannot show live vacancies. Pale colours retain the summer zones when the municipal fee is off. Blue P markers are other options outside the municipal fee list. Brown € markers have their own terms. A question mark means public access needs checking.</p>
+<h3>North on Vytauto g.</h3><p>Use marked bays on the west side from Jūratės g. to Druskininkų g. The Red fee applies in summer only. Between Jūratės and Gintaro, and in the separate lot by no. 87, summer working days are charged only 07:00–08:00 and 18:00–24:00. On rest days and public holidays the full 07:00–24:00 schedule applies. The lot by no. 87 has different hours from the street beside it.</p>
+<h3>Find nearby options</h3><p>Tap a blank point or search for an address to sort parking by straight-line distance to the nearest part of each marked section. Actual walks can be longer. Map links open online at an approximate location. Confirm access and signs, especially at shopping centres and during events.</p>
+<h3>Municipal zones · pay on arrival</h3><p>Use a meter, SMS to 1332, uniPark, Flowbird, carOne or ParkMan. Service fees may apply. Check the zone on the sign. Outside the hours shown, the municipal zone fee does not apply.</p>
+<h3>First hour free</h3><p>Display your arrival time visibly behind the windscreen. Use only signed bays at Vytauto g. 33 year-round. Summer also includes the pharmacy at Plytų g. 9, the Jūratės and Vytauto junction lot and the Kretingos g. 1–7 lot. For Kretingos, the city lists Green in the zone description and mentions Red in the exemption. Confirm the rate on the sign after one hour.</p>
+<h3>Two-hour maximum</h3><p>Check posted hours and display arrival time on J. Janonio g. between Senojo Turgaus and Kretingos, and at the Jūratės and Vytauto lot in the off-season.</p>
+<h3>EV permits</h3><p>A private driver applying for the €15 annual permit must have declared residence in Palanga continuously for at least one year and drive a fully electric car. A separate rule covers legal entities registered in Palanga. Visiting in an EV alone gives no discount.</p>
+<h3>Sources · checked 29 December 2026</h3><ul>
+<li><a href="https://www.e-tar.lt/rs/legalact/b54a3993447c11f180c9c618618421ed/">Council decision T2-124</a> · 30 April 2026, tariffs, exemptions and street lists</li>
+<li><a href="https://www.palanga.lt/naujienos/nuo-rugsejo-16-d.-keiciasi-automobiliu-stovejimo-tvarka-palangoje/15062">City off-season notice through 14 May 2027</a></li>
+<li><a href="https://www.palanga.lt/naujienos/nuo-geguzes-15-d.-keiciasi-rinkliava-uz-automobiliu-statyma/14535">City summer rates</a> · <a href="https://palangosvtrt.lt/">EV and payment guidance</a></li>
+<li><a href="https://palangosvtrt.lt/2026/11/30/aktuali-informacija-vairuotojams/">Parking authority time limits</a> · <a href="https://gis.palanga.lt/portal/apps/instant/basic/index.html?appid=39d2847b2da34c66a4fe52beafb37264">Official map</a></li>
+<li><a href="https://www.lrt.lt/naujienos/eismas/7/2985220/palangoje-masinu-stovejimas-nepigus-bet-galima-sutaupyti-kurios-aiksteles-nemokamos">LRT, July 2026</a> · free parking reports for the arena, Malūno, Ganyklų and Sodų. Individual bays located using OpenStreetMap. <a href="https://www.palangosgintaras.lt/naujienos/nuo-2026-m-geguzes-15-d-palangoje-pradedamas-taikyti-mokamas-automobiliu-parkavimas/">Sports centre parking</a></li>
+<li><a href="https://palangosvtrt.lt/paslaugos/">Ronžės g. 5A</a> · <a href="https://driveo.lt/lt/blog/kelione-i-palanga-ir-parkavimas-palangoje">reported rates</a> · <a href="https://unipark.lt/en/city-parking/palanga-and-sventoji/up306-pc-lidl-klaipedos-pl-59/">Lidl UP306</a> · <a href="https://www.parkavimasmieste.lt/parkavimas-mieste/223?lid=61">Maxima K42</a></li></ul>
+<p>Independent offline guide. The street list was matched to roads and addresses from © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (29 Dec 2026). Embedded geographic data available under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Search covers only the included map area. Check for changes before future visits.</p></dialog>
+<script>
+'use strict';
+const data=__DATA__;
+const $=s=>document.getElementById(s), cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),F=data.features;
+const colors=['#00835e','#d94250','#edaa0b','#694b98','#2166ae','#894a25'],zones=['Green','Red','Yellow','Time limit'],prices=[2.2,1.6,.8],money=n=>'€'+n.toFixed(2);
+const clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),button=(s,fn)=>{const b=document.createElement('button');b.textContent=s;b.onclick=fn;return b};
+const stamp=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vilnius'}).format(new Date()).slice(-5);
+let summer=stamp>='05-15'&&stamp<='09-15', W,H,dpr,cx,cy,s,area=0,selection=null,pin=null,focusStreet=null,marks=[],queued=false;
+const areas=[['Centre',65,510,1640,1550],['Vanagupė',808,-1830,1430,1430],['Kunigiškiai',824,-4850,1580,4180],['Šventoji',1180,-11540,1850,2100],['Nemirseta',210,5500,1370,1150],['Vytauto N',575,-430,1320,1550]];
+const pale=['#89c9b1','#efa1a9','#f4d178'];
+let anchor=null,anchorName='',mode='all';
+const geom=f=>!summer&&f.w.length?f.w:f.g,limit=f=>f.tag==='limit'||(!summer&&f.tag==='dual'),
+ free=f=>f.tag==='free'&&(summer||f.w.length>0)||summer&&['check','dual'].includes(f.tag),
+ desc=f=>!summer&&f.h?f.h:f.d,
+ listed=f=>summer?f.tag!=='winter':true,
+ off=f=>!summer&&((f.z<3&&!f.w.length)||f.tag==='winter'),
+ zone=f=>limit(f)?3:f.tag==='winter'?0:f.z,
+ tone=f=>off(f)?pale[zone(f)]:colors[zone(f)],
+ tagtext=f=>limit(f)?'2h':free(f)?'1h':f.z===5?'€':f.tag==='checkbay'?'?':f.n==='Vytauto g. 87'?'87':summer&&f.tag==='special'?'*':'P';
+function active(f){
+ if(!listed(f))return false;
+ switch(mode){
+ case 'no':return off(f)||limit(f)||f.z===4&&f.tag!=='checkbay';
+ case 'paid':return f.z<3&&!off(f)&&!limit(f);
+ case 'seasonal':return off(f);
+ case 'short':return limit(f)||free(f)||f.tag==='special'&&summer;
+ case 'lot':return f.z===5;
+ case 'all':return true;
+ default:return zone(f)===Number(mode)
+ }
+}
+function titleFor(f){
+ if(limit(f))return 'Time limit';
+ if(off(f))return 'Summer '+zones[zone(f)]+' · fee off';
+ if(f.z===4)return f.tag==='checkbay'?'Access unconfirmed':'Outside zone fees';
+ if(f.z===5)return 'Separate tariff';
+ return zones[f.z]+' zone'+(f.tag==='special'?' · special hours':'')
+}
+function costFor(f){
+ if(limit(f))return '2 hours maximum · no zone fee';
+ if(off(f))return 'No off-season zone fee';
+ if(f.z>=4)return f.price||'No municipal zone fee';
+ if(free(f))return 'First hour free';
+ return labelPrice(f)+' / hour'+(f.tag==='special'?' · special hours':'')
+}
+function noteFor(f){
+ if(limit(f))return 'Display arrival time and check signs for the hours of the limit.';
+ if(off(f)&&f.tag==='special')return 'Summer Red rate €1.60 / hour. On workdays, pay only 07:00–08:00 and 18:00–24:00. Rest days and holidays 07:00–24:00.';
+ if(off(f))return (f.tag==='check'?'Summer rate disputed. Check the sign.':'Summer '+zones[zone(f)]+' rate '+money(prices[zone(f)])+' / hour.'+(f.tag==='special'?' Special hours apply.':''))+' Check signs for access and time limits.';
+ if(f.z>=4)return f.note;
+ if(free(f))return 'Display arrival time behind the windscreen. '+(f.tag==='check'?'The city lists Green and also mentions Red. Check the sign for the next hour.':'Then '+labelPrice(f)+' / hour during paid hours.');
+ if(f.tag==='special')return 'Workdays free 08:00–18:00. Pay 07:00–08:00 and 18:00–24:00. Rest days and public holidays 07:00–24:00.';
+ return money((summer?prices[f.z]:1)/2)+' / 30 min · '+$('hours').textContent+'. Pay on arrival.'
+}
+const pressed=(b,v)=>b.setAttribute('aria-pressed',String(v));
+const viewX=x=>(x-cx)*s+W/2,viewY=y=>(y-cy)*s+H/2;
+function norm(a){return a.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(gatve|g|aleja|al|plentas|pl|takas|tak)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim()}
+function repaint(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw()})}}
+function resetDetails(){selection=null;pin=anchor;focusStreet=null;$('pop').hidden=true;document.querySelectorAll('.row').forEach(b=>pressed(b,false));repaint()}
+function changeArea(i){anchor=null;anchorName='';resetDetails();area=i;let [,x,y,w,h]=areas[i];cx=x;cy=y;let m=W<600;s=Math.min(W/(m?w*.74:w),H/(m?h*1.12:h));if(i===0){cx=m?390:270;cy=180;s=Math.min(W/(m?1570:2430),Math.max(190,H-175)/2340)}
+ if(i===2)s=Math.min(s,(H-182)/3550);
+ if(i===3)s=Math.min(s,(H-185)/1680);
+ if(i===5){cx=610;cy=-467;s=Math.min(W/1030,(H-195)/1190)}
+ s=Math.max(.045,s);cy+=(m?15:10)/s;
+ document.querySelectorAll('#areas button').forEach((b,j)=>pressed(b,i===+b.dataset.area));populate();repaint()}
+function manual(){area=-1;document.querySelectorAll('#areas button').forEach(b=>pressed(b,false))}
+[0,5,1,2,3,4].forEach(i=>{let b=button(areas[i][0],()=>{clearQuery();setMode('all');changeArea(i)});b.dataset.area=i;$('areas').append(b)});
+function resize(){const r=cv.getBoundingClientRect();if(W===r.width&&H===r.height)return;W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,2.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(area>=0)changeArea(area);else if(selection)focus(geom(selection));repaint()}
+function labelPrice(f){return money(summer?prices[f.z]:1)}
+function season(value){
+ summer=value;pressed($('summer'),summer);pressed($('winter'),!summer);
+ $('hours').textContent=summer?'Daily 07:00–24:00':'Daily 08:00–20:00';
+ $('rates').innerHTML='<div class="rate"><span>Zone</span><span>30 min</span><span>1 hour</span></div>'+(summer?prices:[1]).map((p,i)=>'<div class="rate"><span><i class="swatch" style="--c:'+colors[i]+'"></i>'+zones[i]+'</span><span>'+money(p/2)+'</span><b>'+money(p)+'</b></div>').join('');
+ $('explain').textContent=summer?'Special hours on Vytauto g. at * and the lot marked 87. Tap a line or pin for details.':'Five locations charge a zone fee. Tap a line or pin for details. Check signs for time limits.';
+ $('pale').hidden=summer;$('filter').querySelector('[value="seasonal"]').disabled=summer;
+ if(summer&&mode==='seasonal')setMode('all');
+ const old=selection;
+ if(old&&listed(old)&&active(old))select(old,true);else resetDetails();
+ populate();document.querySelector('aside').scrollTop=0;repaint()
+}
+function proximity(f,p){
+ let g=geom(f);return g.length===2?Math.hypot(p[0]-g[0],p[1]-g[1]):distance(g,...p)
+}
+function setMode(v){mode=v;$('filter').value=v}
+function populate(){
+ const p=anchor||(area===0?[358,255]:[cx,cy]),order=[43,30,44,27];
+ const rank=f=>area===5&&order.includes(F.indexOf(f))?-100+order.indexOf(F.indexOf(f)):proximity(f,p);
+ const items=F.filter(active).sort((a,b)=>rank(a)-rank(b));
+ $('count').textContent='Parking · '+items.length;
+ $('distance').textContent=anchor?'Straight-line distance from '+anchorName:area===0?'From the church · tap a blank point to change':area===5?'West-side bays and nearby lots first':'Tap a point to find nearby parking';
+ const l=$('list');l.replaceChildren();items.forEach(f=>{
+ const i=F.indexOf(f),b=button('',()=>select(f,true));b.className='row';b.dataset.id=i;pressed(b,selection===f);
+ const d=proximity(f,p),meter=d>=1000?(d/1000).toFixed(1)+' km':Math.round(d/10)*10+' m';
+ b.innerHTML='<span class="disk" style="background:'+ (free(f)?'#153c53':tone(f))+';color:'+(off(f)||zone(f)===2?'#172f45':'white')+'">'+tagtext(f)+'</span><span class="detail"><b>'+f.n+'</b><small>'+desc(f)+'</small><span class="fee">'+costFor(f)+'</span></span>'+(anchor||area===0?'<span class="away">'+meter+'</span>':'')+'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';l.append(b)});l.scrollTop=0;
+}
+function nearby(p,n,move=true){
+ anchor=p;anchorName=n;resetDetails();manual();if(move){cx=p[0];cy=p[1];s=Math.min(W/950,H/1080)}
+ populate();repaint();
+ if(innerWidth<=760)document.querySelector('aside').scrollTop=$('count').getBoundingClientRect().top-document.querySelector('aside').getBoundingClientRect().top+document.querySelector('aside').scrollTop-14
+}
+function bounds(g){let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;for(let i=0;i<g.length;i+=2){a=Math.min(a,g[i]);b=Math.min(b,g[i+1]);c=Math.max(c,g[i]);d=Math.max(d,g[i+1])}return [a,b,c,d]}
+function focus(g){
+ manual();const [a,b,c,d]=bounds(g),floor=380;
+ const low=$('pop').hidden?H-78:H-$('pop').offsetHeight-(innerWidth<=760?32:104),high=76,center=Math.max(100,(low+high)/2);
+ s=clamp(Math.min((W-80)/Math.max(floor,c-a+95),Math.max(85,low-high)/Math.max(240,d-b+56)),.05,2.2);
+ cx=(a+c)/2;cy=(b+d)/2+(H/2-center)/s;repaint()
+}
+function select(f,move=false){
+ resetDetails();selection=f;
+ const [x,y]=along(geom(f),length(geom(f))*.5),lat=(55.92-y/111340).toFixed(6),lon=(21.06+x/62450).toFixed(6);
+ $('details').innerHTML='<div class="eyebrow"><i class="swatch" style="--c:'+tone(f)+'"></i>'+titleFor(f)+'</div><h2>'+f.n+'</h2><p>'+desc(f)+'</p><div class="cost">'+costFor(f)+'</div><p class="note">'+noteFor(f)+'</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+lat+'%2C'+lon+'">Open in Google Maps ↗</a>';
+ $('pop').hidden=false;document.querySelectorAll('.row').forEach(b=>pressed(b,F[b.dataset.id]===f));
+ if(move)focus(geom(f));else{manual();cy+=Math.max(0,lastTapY-(H-$('pop').offsetHeight-(innerWidth<=760?45:119)))/s}
+ repaint()
+}
+$('winter').onclick=()=>season(false);$('summer').onclick=()=>season(true);$('filter').onchange=()=>{setMode($('filter').value);resetDetails();if(mode==='2'&&!anchor)changeArea(1);populate();repaint()};
+$('close').onclick=resetDetails;$('fit').onclick=()=>{clearQuery();setMode('all');changeArea(0)};$('info').onclick=$('rules').onclick=()=>$('guide').showModal();
+document.querySelectorAll('dialog a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+const landPaths={},paths={};
+function trace(p,g){p.moveTo(g[0],g[1]);for(let i=2;i<g.length;i+=2)p.lineTo(g[i],g[i+1])}
+for(const [k,list] of Object.entries(data.ground))landPaths[k]=list.map(rings=>{const p=new Path2D();rings.forEach(g=>{trace(p,g);p.closePath()});return p});
+for(const [k,list] of Object.entries(data.layers)){
+ const tiles=new Map();for(const g of list){
+ const key=Math.floor(g[0]/500)+'/'+Math.floor(g[1]/500);
+ if(!tiles.has(key))tiles.set(key,{p:new Path2D(),b:[Infinity,Infinity,-Infinity,-Infinity]});
+ const t=tiles.get(key);trace(t.p,g);const b=bounds(g);for(let i=0;i<4;i++)t.b[i]=(i<2?Math.min:Math.max)(t.b[i],b[i]);
+ }paths[k]=Array.from(tiles.values())
+}
+function inView([a,b,c,d]){return viewX(c)>-50&&viewX(a)<W+50&&viewY(d)>-50&&viewY(b)<H+50}
+function layer(k,color,w=0){ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=w/s;for(const t of paths[k]||[])if(inView(t.b))w?ctx.stroke(t.p):ctx.fill(t.p)}
+function length(g){let d=0;for(let i=2;i<g.length;i+=2)d+=Math.hypot(g[i]-g[i-2],g[i+1]-g[i-1]);return d}
+function along(g,t){for(let i=2;i<g.length;i+=2){const a=g[i-2],b=g[i-1],dx=g[i]-a,dy=g[i+1]-b,d=Math.hypot(dx,dy);if(t<=d&&d)return [a+dx*t/d,b+dy*t/d];t-=d}return g.slice(-2)}
+function screen(g){return g.map((a,i)=>i%2?viewY(a):viewX(a))}
+function path(g,col,w){ctx.beginPath();trace(ctx,g);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke()}
+const streets=data.streets.map(([n,g,l])=>({n,g,l,b:bounds(g)})),taken=[];
+function reserve(x,y,w,h,always=false){
+ if(x<-15||x>W+15||y<-15||y>H+15)return false;
+ const a=x-w/2,b=y-h/2,c=x+w/2,d=y+h/2;
+ if(!always&&(a<2||c>W-2||b<2||d>H-2||taken.some(r=>r[2]>a&&r[0]<c&&r[3]>b&&r[1]<d)))return false;
+ taken.push([a,b,c,d]);return true
+}
+function textAt(txt,x,y,color,size=12,weight=500,angle=0,force=false,halo='#ffffffed'){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.font=weight+' '+size+'px -apple-system,BlinkMacSystemFont,Arial,sans-serif';
+ let w=ctx.measureText(txt).width+7,h=size+5,co=Math.abs(Math.cos(angle)),si=Math.abs(Math.sin(angle));
+ let ok=reserve(x,y,w*co+h*si,w*si+h*co,force);
+ if(ok){ctx.strokeStyle=halo;ctx.lineWidth=3.6;ctx.strokeText(txt,0,0);ctx.fillStyle=color;ctx.fillText(txt,0,0)}ctx.restore();return ok
+}
+function lineLabel(n,g,paid=false){
+ const L=length(g),size=paid?12.5:s>.57?12:11;
+ if(L<n.length*size*.48+8)return false;
+ for(const t of [.5,.32,.68,.16,.84,.06,.94]){
+ let d=t*L,span=n.length*size*.24;if(d<span||L-d<span)continue;
+ const [x,y]=along(g,d),[x1,y1]=along(g,d-span),[x2,y2]=along(g,d+span);
+ if(Math.hypot(x2-x1,y2-y1)<span*1.84)continue;
+ let a=Math.atan2(y2-y1,x2-x1);if(a>Math.PI/2)a-=Math.PI;if(a< -Math.PI/2)a+=Math.PI;
+ for(let offset of (paid?[17,-17]:[0]))if(textAt(n,x+offset*Math.sin(a),y-offset*Math.cos(a),paid?'#173849':'#50606b',size,paid?650:500,a))return true;
+ }return false;
+}
+function marker(f,g){
+ const i=F.indexOf(f),z=zone(f),word=tagtext(f);
+ let [x,y]=along(g,length(g)*(i===0?.73:.5));
+ if(x<-20||y<-20||x>W+20||y>H+20)return;
+ const orig=[x,y];
+ if(f.n==='Vytauto g. 87'&&s<1.5)x-=Math.max(0,36-25*s);
+ for(const m of marks){
+ const dx=x-m.x,dy=y-m.y,dist=Math.hypot(dx,dy)||1;
+ if(dist<30){x+=dx/dist*(30-dist);y+=dy/dist*(30-dist)}
+ }
+ if(Math.hypot(x-orig[0],y-orig[1])>13)path([...orig,x,y],colors[z],2);
+ if(!reserve(x,y,31,31,true))return;
+ marks.push({x,y,f});ctx.save();ctx.translate(x,y);
+ ctx.shadowColor='#1033494d';ctx.shadowBlur=5;ctx.shadowOffsetY=2;
+ ctx.fillStyle=selection===f?'#12364b':'white';ctx.beginPath();ctx.arc(0,0,selection===f?17:14.5,0,7);ctx.fill();ctx.shadowColor='transparent';
+ ctx.fillStyle=free(f)?'#153c53':tone(f);ctx.beginPath();ctx.arc(0,0,12,0,7);ctx.fill();
+ ctx.fillStyle=off(f)||z===2?'#15334a':'white';ctx.font='bold '+(word.length>1?11:13)+'px Arial';ctx.fillText(word,0,1);ctx.restore();
+}
+const places=[['Sports Arena',614,1070,.34],['Palanga Pier',-781,-55,.19],['Church of the Assumption',358,255,.44],['Kurhauzas',293,434,.55],['Amber Museum',-252,1462,.26],['Bus station',1155,717,.28],['Birutė Park',-200,1190,.17],['Šventoji',1280,-11920,.065],['Vanagupė',530,-1960,.08],['Kunigiškiai',1325,-3960,.07],['Nemirseta',740,5200,.07],['Palanga',317,45,.02]];
+function draw(){
+ if(!s)return;
+ cx=clamp(cx,-800,2310);cy=clamp(cy,-13600,6440);
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#efece5';ctx.fillRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round';ctx.textBaseline='middle';ctx.textAlign='center';
+ ctx.save();ctx.translate(W/2,H/2);ctx.scale(s,s);ctx.translate(-cx,-cy);
+ for(const [k,c] of Object.entries({grass:'#e0ebd8',wood:'#cfe4ce',park:'#c8e1c4',sand:'#f8eaca',sea:'#b9dfec',water:'#add9ea'})){
+ ctx.fillStyle=c;for(const p of landPaths[k]||[])ctx.fill(p,'evenodd')}
+ layer('river','#9bcfdf',Math.max(2,7*s));
+ if(s>.18){layer('lots','#d5d9d7');layer('building',s>.48?'#dcd9d2':'#e2dfd8')}
+ if(s>.23){ctx.setLineDash([3/s,3/s]);layer('path','#ffffffed',Math.max(1.05,1.8*s));ctx.setLineDash([])}
+ const widths=[['small',s>.18?Math.max(1.6,4.2*s):0],['road',Math.max(1.45,3+6.6*s)],['main',Math.max(2.4,4+10*s)]];
+ for(const [k,w] of widths)if(w&&s>.20)layer(k,'#d4d4cb',w+1.6);
+ for(const [k,w] of widths)if(w)layer(k,'#fffefa',w);
+ ctx.restore();marks=[];taken.length=0;
+ taken.push([5,4,Math.min(W-60,366),70],[W-72,4,W,171],[W*.5-Math.min(247,W/2),H-82,W*.5+Math.min(247,W/2),H-22]);
+ if(focusStreet)path(screen(focusStreet),'#26588f99',6);
+ const items=F.filter(active).map(f=>[f,screen(geom(f))]).filter(([,g])=>{let [a,b,c,d]=bounds(g);return c>-40&&a<W+40&&b<H+40&&d>-40});
+ for(const [f,g] of items){
+ if(g.length===2)continue;
+ const col=tone(f),lw=clamp((off(f)?4:5)+s*5,4,13);
+ if(selection===f)path(g,'#0c3049',lw+8);path(g,'#ffffff',lw+3);path(g,col,lw);
+ }
+ for(let [f,g] of items)if((g.length===2||summer&&f.tag==='special'||limit(f))&&!free(f))marker(f,g);
+ for(let [f,g] of items)if(free(f))marker(f,g);
+ if(pin){
+ let x=viewX(pin[0]),y=viewY(pin[1]);reserve(x,y,30,30,true);
+ ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#153858';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke()
+ }
+ const named=new Set();
+ if(area===5){
+ for(const [n,x,y,a] of [['Druskininkų g.',831,-913,1.12],['Jūratės g.',320,-89,.35],['Gintaro g.',420,-238,.35],['Vytauto g.',718,-610,-1.24]]){
+ if(textAt(n,viewX(x),viewY(y),n==='Vytauto g.'?'#15394b':'#45586a',12,650,a))named.add(n)
+ }
+ }
+ for(const [f,g] of items)if(g.length>2&&!named.has(f.n)&&lineLabel(f.n,g,true))named.add(f.n);
+ for(const [n,x,y,min] of places)if(s>=min&&(n!=='Palanga'||s<.19)){
+ const town=min<.1;
+ textAt(town?n.toUpperCase():n,viewX(x),viewY(y),n==='Birutė Park'?'#477453':town?'#405368':'#486479',town?15:13,650)
+ }
+ let sea=data.ground.sea[0][0],coastX=0;for(let i=1;i<sea.length-4;i+=2)if(sea[i]>=cy){coastX=sea[i-1];break}
+ if(viewX(coastX)>100)textAt('B A L T I C   S E A',Math.min(viewX(coastX)-67,W*.125),H*.51,'#458298',12,550,-Math.PI/2,false,'#b9dfec');
+ for(const {n,g,l,b} of streets)if(l*s>65&&!named.has(n)&&inView(b)&&lineLabel(n,screen(g)))named.add(n);
+ if(s>=1.55)for(const [n,[x,y]] of Object.entries(data.ad)){if(Math.abs(x-cx)*s<W/2&&Math.abs(y-cy)*s<H/2)textAt(n.split(' ').pop(),viewX(x),viewY(y),'#716d65',10,500,0,false,'#f5f2eb')}
+ const meters=[5,10,20,25,50,100,200,250,500,1000,2000,5000].filter(v=>v*s<Math.min(96,W*.28)).pop()||5;
+ $('scale').textContent=meters>=1000?meters/1000+' km':meters+' m';$('scale').style.width=meters*s+'px';
+}
+function distance(g,x,y){
+ let best=Infinity;
+ for(let i=2;i<g.length;i+=2){const a=g[i-2],b=g[i-1],dx=g[i]-a,dy=g[i+1]-b,t=clamp(((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1),0,1);best=Math.min(best,Math.hypot(x-a-t*dx,y-b-t*dy))}return best
+}
+function hit(x,y,tap){
+ let target=null,best=tap?21:15;
+ for(const {x:a,y:b,f} of marks){let d=Math.hypot(a-x,b-y);if(d<=best){best=d;target=f}}
+ if(target)return target;
+ best=tap?16:9;
+ for(const f of F)if(active(f)){let d=distance(screen(geom(f)),x,y);if(d<best){best=d;target=f}}
+ return target
+}
+let lastTapY=0;
+function zoom(factor,x=W/2,y=H/2,toX=x,toY=y){
+ manual();const old=s;s=clamp(s*factor,.04,4.5);cx+=(x-W/2)/old-(toX-W/2)/s;cy+=(y-H/2)/old-(toY-H/2)/s;repaint()
+}
+$('plus').onclick=()=>zoom(1.45);$('minus').onclick=()=>zoom(1/1.45);
+cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(-e.deltaY*(e.deltaMode?0.04:.003),-.65,.65)),e.offsetX,e.offsetY)};
+cv.onkeydown=e=>{
+ let d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(d){e.preventDefault();manual();cx+=d[0]*80/s;cy+=d[1]*80/s;repaint()}
+ if(['+','=','-'].includes(e.key))zoom(e.key==='-'?.7:1.4);
+};
+const pointers=new Map();let start=null;
+function touch(){
+ const [[x,y],[a,b]=[x,y]]=pointers.values();
+ return [(x+a)/2,(y+b)/2,Math.hypot(x-a,y-b)]
+}
+cv.onpointerdown=e=>{
+ if(e.button!==0)return;
+ $('results').hidden=true;cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.offsetX,e.offsetY]);start=pointers.size===1?[e.offsetX,e.offsetY]:null
+};
+cv.onpointermove=e=>{
+ const x=e.offsetX,y=e.offsetY;
+ if(!pointers.has(e.pointerId)){cv.style.cursor=hit(x,y,false)?'pointer':'grab';return}
+ cv.style.cursor='grabbing';if(start&&Math.hypot(x-start[0],y-start[1])<4)return;
+ start=null;
+ const [a,b,d]=touch();pointers.set(e.pointerId,[x,y]);const [u,v,r]=touch();zoom(d&&r?r/d:1,a,b,u,v)
+};
+cv.onpointerup=e=>{
+ if(!pointers.has(e.pointerId))return;
+ pointers.delete(e.pointerId);cv.style.cursor='grab';
+ if(start){let f=hit(...start,true);lastTapY=start[1];if(f)select(f);else if(selection)resetDetails();else{clearQuery();nearby([cx+(start[0]-W/2)/s,cy+(start[1]-H/2)/s],'map pin',false)}}start=null
+};
+cv.onpointercancel=cv.onlostpointercapture=e=>{pointers.delete(e.pointerId);start=null};
+const q=$('query'),res=$('results'),addresses=Object.entries(data.ad),indexed=addresses.map(([n,p])=>[norm(n),n,p]),roadIndex=new Map();
+for(const {n,g} of streets)if(!roadIndex.has(n))roadIndex.set(n,g);
+function search(){
+ let key=norm(q.value);$('clear').hidden=!q.value;res.replaceChildren();res.hidden=!key;if(!key)return;
+ const results=[];
+ function add(n,h,fn,rank){const b=button('',()=>{q.value=n;res.hidden=true;q.blur();fn()});const t=document.createElement('span'),sm=document.createElement('small');t.textContent=n;sm.textContent=h;t.append(sm);b.append(t);results.push([rank,b])}
+ for(let f of F)if(listed(f)&&norm(f.n+' '+f.d).includes(key))add(f.n,titleFor(f)+' · '+desc(f),()=>{if(!active(f))setMode('all');anchor=null;populate();select(f,true)},norm(f.n)===key?0:2);
+ for(const [n,g] of roadIndex)if(norm(n).includes(key))add(n,'Street · view on map',()=>{nearby(along(g,length(g)/2),n+' midpoint');focusStreet=g;focus(g)},norm(n)===key?1:3);
+ for(const [n,x,y] of places)if(norm(n).includes(key))add(n,'Landmark or area',()=>nearby([x,y],n),1);
+ if(/\d/.test(key))for(const [k,n,p] of indexed)if(k.includes(key))add(n,'Address · check nearby parking signs',()=>nearby(p,n),k===key?0:1);
+ results.sort((a,b)=>a[0]-b[0]).slice(0,12).forEach(([,b])=>res.append(b));
+ if(!results.length)res.innerHTML='<p>No match. Try just the street name.</p>'
+}
+q.oninput=q.onfocus=search;q.onkeydown=e=>{if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();const b=res.querySelector('button');if(b)e.key==='Enter'?b.click():b.focus()}};
+function clearQuery(){q.value='';search()}
+$('clear').onclick=()=>{clearQuery();anchor=null;resetDetails();populate();q.focus()};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))res.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!res.hidden)res.hidden=true;else if(!$('guide').open)resetDetails()}});
+resize();season(summer);new ResizeObserver(resize).observe(cv);
+</script></body></html>
